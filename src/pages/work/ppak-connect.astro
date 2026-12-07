@@ -87,11 +87,13 @@ import CaseLayout from '../../layouts/CaseLayout.astro';
   .ppak-hero figure { margin: 0; border: 1px solid var(--line); background: #fff; overflow: hidden; }
   .ppak-hero .desktop { aspect-ratio: 16 / 9; }
   .ppak-hero .desktop img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-  .ppak-hero .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ppak-hero .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); gap: 10px; justify-content: center; }
   .ppak-hero .phones figure { aspect-ratio: 390 / 700; }
   .ppak-hero .phones img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   @media (max-width: 760px) {
     .ppak-hero .desktop { aspect-ratio: 4 / 3; }
+    .ppak-hero .phones { grid-template-columns: minmax(0, 240px); }
+    .ppak-hero .phones figure:not(:first-child) { display: none; }
     .ppak-hero .phones figure { aspect-ratio: 390 / 760; }
   }
 </style>
