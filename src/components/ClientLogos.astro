@@ -1,0 +1,107 @@
+---
+interface Props {
+  variant?: 'wall' | 'strip';
+}
+const { variant = 'wall' } = Astro.props;
+
+const logos = [
+  {
+    src: '/logos/kpt.webp',
+    alt: 'Kementerian Pendidikan Tinggi Malaysia',
+    caption: 'Ministry of Higher Education',
+    square: false,
+  },
+  {
+    src: '/logos/uthm.webp',
+    alt: 'Universiti Tun Hussein Onn Malaysia',
+    caption: 'Universiti Tun Hussein Onn Malaysia',
+    square: false,
+  },
+  {
+    src: '/logos/usm.webp',
+    alt: 'Universiti Sains Malaysia',
+    caption: 'Universiti Sains Malaysia',
+    square: false,
+  },
+  {
+    src: '/logos/johor.webp',
+    alt: 'Jata Negeri Johor',
+    caption: 'Pejabat Daerah Pontian · Johor',
+    square: true,
+  },
+];
+---
+
+{variant === 'strip' ? (
+  <div class="logo-strip" aria-label="Selected organisations">
+    <div class="logo-strip-inner">
+      <p class="mono logo-strip-label">BUILT FOR</p>
+      <div class="logo-strip-logos">
+        {logos.map((logo) => (
+          <img
+            src={logo.src}
+            alt={logo.alt}
+            title={logo.caption}
+            class:list={{ 'logo-square': logo.square }}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+) : (
+  <section class="client-wall" aria-label="Selected organisations">
+    <div class="client-wall-top">
+      <p class="mono">ORGANISATIONS I'VE BUILT FOR</p>
+      <p class="client-note">Selected clients and partner organisations. Some work is under NDA.</p>
+    </div>
+    <div class="client-grid">
+      {logos.map((logo) => (
+        <figure class:list={['client-cell', { 'client-cell--square': logo.square }]}>
+          <div class="client-logo">
+            <img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="mono">{logo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  /* wall */
+  .client-wall { margin-top: clamp(26px, 4vw, 44px); border-top: 1px solid var(--line); padding-top: 12px; }
+  .client-wall-top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; }
+  .client-wall-top .mono { color: var(--muted); font-size: 8.5px; }
+  .client-note { font-size: 10px; color: var(--muted); }
+  .client-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .client-cell { background: var(--paper); margin: 0; padding: 18px 14px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 124px; }
+  .client-logo { height: 58px; display: flex; align-items: center; justify-content: center; width: 100%; }
+  .client-logo img { max-height: 58px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+  .client-cell--square .client-logo { height: 70px; }
+  .client-cell--square .client-logo img { max-height: 70px; }
+  .client-cell figcaption { color: var(--muted); font-size: 7.5px; text-align: center; line-height: 1.3; }
+
+  /* strip */
+  .logo-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+  .logo-strip-inner { max-width: var(--max); margin: 0 auto; padding: 13px var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .logo-strip-label { color: var(--muted); font-size: 8px; white-space: nowrap; }
+  .logo-strip-logos { display: flex; align-items: center; gap: clamp(24px, 4vw, 62px); flex-wrap: wrap; justify-content: flex-end; }
+  .logo-strip-logos img { max-height: 28px; width: auto; height: auto; object-fit: contain; opacity: 0.9; }
+  .logo-strip-logos img.logo-square { max-height: 36px; }
+  .logo-strip-logos img:hover { opacity: 1; }
+
+  @media (max-width: 760px) {
+    .client-grid { grid-template-columns: 1fr 1fr; }
+    .client-cell { min-height: 108px; padding: 14px 10px 10px; }
+    .client-logo { height: 44px; }
+    .client-logo img { max-height: 44px; }
+    .client-cell--square .client-logo { height: 58px; }
+    .client-cell--square .client-logo img { max-height: 58px; }
+    .logo-strip-inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 12px; }
+    .logo-strip-logos { gap: 24px; justify-content: flex-start; }
+    .logo-strip-logos img { max-height: 24px; }
+    .logo-strip-logos img.logo-square { max-height: 30px; }
+  }
+</style>

@@ -1,28 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionLabel from '../components/SectionLabel.astro';
+import ClientLogos from '../components/ClientLogos.astro';
 ---
 
-<Base title="For businesses" description="Custom booking, operations, and reporting systems for Malaysian businesses. Work directly with the developer — fixed scope, weekly demos, and code you own. Projects typically RM 4,000–15,000.">
+<Base title="For businesses" description="Custom booking, operations, and reporting systems for Malaysian businesses. Work directly with the developer — fixed scope, weekly demos, and ongoing maintenance. Projects typically RM 4,000–15,000.">
   <header class="biz-head wrap">
     <div class="biz-top mono"><span>02 / FOR BUSINESSES</span><span>JOHOR · MALAYSIA</span></div>
     <div class="biz-head-grid">
       <h1 class="display biz-title">You don't need an agency. You need the person who builds it.</h1>
       <div class="biz-head-side">
-        <p class="lede">I design and build booking, operations, and reporting systems for Malaysian businesses. You work directly with me — no account managers, no handoffs, no mystery invoices. You own the code.</p>
+        <div class="biz-founder">
+          <div class="biz-founder-photo">
+            <img src="/images/haiqal-portrait.webp" alt="Haiqal Suderman" width="520" height="650" />
+          </div>
+          <div class="biz-founder-copy">
+            <span class="mono"><span class="status-dot"></span> YOUR DEVELOPER</span>
+            <p class="biz-founder-name">Haiqal Suderman</p>
+            <p class="biz-founder-role">Developer &amp; data analyst · Johor, Malaysia</p>
+          </div>
+        </div>
+        <p class="lede">I design and build booking, operations, and reporting systems for Malaysian businesses. You work directly with me — no account managers, no handoffs, no mystery invoices. You own the site; I build it and maintain it for you.</p>
         <div class="biz-actions">
           <a class="btn btn--solid" href="https://wa.me/60162733055?text=Hi%20Haiqal%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Tell me what's broken <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="btn" href="/work/">See the work <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
-    <div class="biz-trust">
-      <span class="mono">BUILT FOR</span>
-      <p>Pejabat Daerah Pontian</p>
-      <p>PPAK UTHM</p>
-      <p>Universiti Sains Malaysia</p>
-      <p>Small businesses in Sabah &amp; Johor</p>
-    </div>
+    <ClientLogos variant="wall" />
   </header>
 
   <section class="section offers">
@@ -72,7 +77,7 @@ import SectionLabel from '../components/SectionLabel.astro';
           <ul class="offer-list">
             <li>Role-based access and audit trails</li>
             <li>Multi-centre / multi-branch scoping</li>
-            <li>Reports, exports, and handover docs</li>
+            <li>Reports, exports, and a support plan</li>
           </ul>
           <span class="mono offer-proof">BUILT: ADIS Pontian · PPAK UTHM</span>
         </article>
@@ -100,9 +105,9 @@ import SectionLabel from '../components/SectionLabel.astro';
           <p>I build in small increments and show you the real thing, not a status report. Changes go through the same short loop — discuss, decide, ship.</p>
         </div>
         <div class="process-step">
-          <span class="mono">04 / HANDOVER</span>
-          <h3 class="display">Code, database, docs, walkthrough.</h3>
-          <p>You own the repository and the data. I hand over deployment notes, a walkthrough, and a system your next developer can actually read.</p>
+          <span class="mono">04 / MAINTAIN</span>
+          <h3 class="display">You own the site. I keep it running.</h3>
+          <p>I deploy it, document it, and stay on for fixes, updates, and the small changes that keep a system useful. No disappearing act after launch.</p>
         </div>
       </div>
     </div>
@@ -121,9 +126,9 @@ import SectionLabel from '../components/SectionLabel.astro';
           <li>Discovery call and written scope</li>
           <li>Design and build</li>
           <li>Weekly demo and a shared task board</li>
-          <li>Deployment and handover</li>
+          <li>Deployment and launch</li>
           <li>Documentation and a walkthrough</li>
-          <li>Source code and database ownership</li>
+          <li>Site ownership + a maintenance plan</li>
         </ul>
         <a class="btn btn--accent" href="https://wa.me/60162733055?text=Hi%20Haiqal%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">Request a quote <span class="arrow" aria-hidden="true">↗</span></a>
       </aside>
@@ -182,8 +187,8 @@ import SectionLabel from '../components/SectionLabel.astro';
           <p>Yes. I can work under an NDA and keep client names, data, and screens private. One of my current engagements is under NDA.</p>
         </details>
         <details>
-          <summary>What happens after handover? <span>+</span></summary>
-          <p>You own the code and the database. I can stay on for a maintenance retainer, or hand over to your team with documentation and a walkthrough. I don't disappear at launch.</p>
+          <summary>What happens after launch? <span>+</span></summary>
+          <p>You own the site and the data. I stay on to maintain it — fixes, updates, and small changes — or hand over to your team if you prefer. I don't disappear at launch.</p>
         </details>
         <details>
           <summary>Are you available? <span>+</span></summary>
@@ -221,10 +226,14 @@ import SectionLabel from '../components/SectionLabel.astro';
   .biz-head-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(28px, 5vw, 80px); align-items: end; padding-top: clamp(28px, 4vw, 48px); }
   .biz-title { font-size: clamp(54px, 7.6vw, 118px); font-weight: 700; line-height: 0.84; }
   .biz-head-side { display: flex; flex-direction: column; gap: 22px; padding-bottom: 6px; }
+  .biz-founder { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line-strong); background: #f7f4ed; padding: 10px; }
+  .biz-founder-photo { width: 104px; height: 126px; flex: none; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .biz-founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+  .biz-founder-copy { display: grid; gap: 3px; }
+  .biz-founder-copy .mono { color: var(--accent); font-size: 8px; display: flex; align-items: center; gap: 6px; }
+  .biz-founder-name { font-family: var(--display); font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; line-height: 0.9; text-transform: uppercase; }
+  .biz-founder-role { font-size: 10px; line-height: 1.4; color: var(--muted); }
   .biz-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-  .biz-trust { display: flex; align-items: baseline; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: clamp(30px, 4vw, 48px); padding-block: 13px; }
-  .biz-trust .mono { color: var(--accent); font-size: 8px; }
-  .biz-trust p { font-size: 12px; color: var(--muted); }
   .offers { padding-top: clamp(44px, 5vw, 72px); }
   .offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .offer { border: 1px solid var(--line); padding: clamp(20px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 12px; background: var(--paper); transition: border-color 220ms var(--ease), background 220ms var(--ease); }
@@ -280,6 +289,8 @@ import SectionLabel from '../components/SectionLabel.astro';
   }
   @media (max-width: 760px) {
     .process-grid, .fit-grid { grid-template-columns: 1fr; }
+    .biz-founder-photo { width: 84px; height: 102px; }
+    .biz-founder-name { font-size: 26px; }
     .biz-title { font-size: clamp(48px, 13vw, 76px); }
     .biz-cta-title { font-size: clamp(48px, 14vw, 76px); }
   }
