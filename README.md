@@ -1,4 +1,4 @@
-# haiqalsuderman.site
+# portfolio.haiqalsuderman.site
 
 Personal portfolio for **Haiqal Suderman** — software developer and data analyst.
 
