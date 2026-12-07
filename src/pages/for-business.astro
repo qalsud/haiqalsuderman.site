@@ -265,7 +265,7 @@ import SectionLabel from '../components/SectionLabel.astro';
   .faq-list details { border-bottom: 1px solid var(--line); }
   .faq-list summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding-block: 15px; font-size: 14px; font-weight: 500; }
   .faq-list summary::-webkit-details-marker { display: none; }
-  .faq-list summary span { font-family: var(--mono); color: var(--accent); }
+  .faq-list summary span { font-family: var(--mono); color: var(--accent); display: inline-block; transition: transform 180ms var(--ease); }
   .faq-list details[open] summary span { transform: rotate(45deg); }
   .faq-list p { font-size: 13px; line-height: 1.65; color: var(--muted); padding-bottom: 16px; max-width: 62ch; }
   .biz-cta { padding-block: clamp(56px, 7vw, 96px); }
