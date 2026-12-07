@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+---
+
+<Base title="About" description="Haiqal Suderman is a software developer and data analyst from Johor, Malaysia. Final-year IT at UTHM, freelance developer for government, university, and business clients, and a published researcher.">
+  <header class="about-head wrap">
+    <div class="about-top mono"><span>04 / ABOUT</span><span>JOHOR · MALAYSIA</span></div>
+    <div class="about-head-grid">
+      <div>
+        <h1 class="display about-title">
+          <span>I build systems</span>
+          <span>for <em class="serif-i">messy</em>,</span>
+          <span>real-world data.</span>
+        </h1>
+        <p class="lede about-lede">I'm Haiqal — a developer and data analyst from Johor. I like problems that start in a spreadsheet and end in something people rely on.</p>
+      </div>
+      <figure class="about-portrait">
+        <img src="/images/haiqal.webp" alt="Haiqal Suderman" width="800" height="800" />
+        <figcaption class="mono">HAIQAL SUDERMAN / JOHOR, MY</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="section about-story">
+    <div class="wrap story-grid">
+      <div class="story-main">
+        <SectionLabel index="01" label="The short version" />
+        <p class="story-lead">My first proper job was repairing school lab machines in Tawau. Somewhere between imaging PCs and untangling network cables, I got more interested in the software than the hardware.</p>
+        <p>I studied IT at UTHM on a Sabah State Scholarship, graduated from the diploma with First Class Honours and the Vice Chancellor Award, and stayed for the degree. Along the way I started taking on freelance work: a kindergarten platform, a district flood-response system, a university research platform. Real clients, real deadlines, real users who notice when something is wrong.</p>
+        <p>The data side came from the same instinct. A system is only as good as the decisions it supports, so I learned to clean the data, test the model, and explain what it actually says. That led to the district profiler, the LHDN reconciliation engine, and a CompTIA Data+ certification.</p>
+        <p>I'm still a final-year student. I'm also someone who has shipped production software for a government office and a university. That combination is the pitch: I can learn quickly, and I already know what it feels like when the work has to be right.</p>
+      </div>
+
+      <aside class="story-side">
+        <div class="side-block">
+          <span class="mono">CURRENTLY</span>
+          <p>Final-year B. IT (Hons) at UTHM</p>
+          <span class="mono muted">CGPA 3.97 / 4.00 · Dean's List ×4</span>
+        </div>
+        <div class="side-block">
+          <span class="mono">ALSO</span>
+          <p>Freelance developer</p>
+          <span class="mono muted">Government, university, and SME clients</span>
+        </div>
+        <div class="side-block">
+          <span class="mono">LOOKING FOR</span>
+          <p>Data, ML, or software roles</p>
+          <span class="mono muted">On-site · hybrid · remote · Malaysia</span>
+        </div>
+        <div class="side-block">
+          <span class="mono">LANGUAGES</span>
+          <p>Bahasa Malaysia · English</p>
+          <span class="mono muted">Native · Professional</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section timeline dark">
+    <div class="wrap">
+      <SectionLabel index="02" label="How I got here" dark />
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <span class="mono">2022</span>
+          <div><h3>Sabah State Scholarship</h3><p>Started the Diploma in IT at UTHM. Moved from Tawau to Johor.</p></div>
+        </div>
+        <div class="timeline-item">
+          <span class="mono">2024</span>
+          <div><h3>First Class Honours + Vice Chancellor Award</h3><p>Graduated the diploma with a 3.90 CGPA and all six semesters on the Dean's List.</p></div>
+        </div>
+        <div class="timeline-item">
+          <span class="mono">2024–25</span>
+          <div><h3>Computer technician, SMK Tawau</h3><p>Repaired 30+ school workstations, deployed operating systems, and kept the ICT labs running through term time.</p></div>
+        </div>
+        <div class="timeline-item">
+          <span class="mono">2025</span>
+          <div><h3>Degree + first client systems</h3><p>Started the B. IT (Hons) degree and began building production software for UTHM and district clients.</p></div>
+        </div>
+        <div class="timeline-item">
+          <span class="mono">2026</span>
+          <div><h3>Government, university, and data work</h3><p>Shipped ADIS Pontian, PPAK UTHM Connect, and a university research platform; built the district profiler and LHDN reconciliation engine; earned CompTIA Data+.</p></div>
+        </div>
+        <div class="timeline-item">
+          <span class="mono">NEXT</span>
+          <div><h3>A team that ships</h3><p>Looking for a data, ML, or software role where the work reaches real users — and where I can learn from people who have done it longer.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section values">
+    <div class="wrap">
+      <SectionLabel index="03" label="What I care about" />
+      <div class="values-grid">
+        <div class="value">
+          <span class="mono">01</span>
+          <h3 class="display">Correctness over cleverness.</h3>
+          <p>A booking that cannot double-book is worth more than an elegant abstraction. I test the negative cases, not just the demo path.</p>
+        </div>
+        <div class="value">
+          <span class="mono">02</span>
+          <h3 class="display">Handover is part of the build.</h3>
+          <p>Documentation, deployment notes, and a walkthrough. If the next developer cannot pick it up, the job is not finished.</p>
+        </div>
+        <div class="value">
+          <span class="mono">03</span>
+          <h3 class="display">Honest scope.</h3>
+          <p>I would rather tell you that a feature is not worth building than ship something nobody uses. Small and finished beats big and theoretical.</p>
+        </div>
+        <div class="value">
+          <span class="mono">04</span>
+          <h3 class="display">Explain the model.</h3>
+          <p>A prediction without context is a party trick. Feature importance, residuals, and a plain-language read matter as much as the R².</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section offclock">
+    <div class="wrap offclock-grid">
+      <div>
+        <SectionLabel index="04" label="Off the clock" />
+        <h2 class="display offclock-title">I once regressed 29,180 golf rounds because I wanted to know if driving actually matters.</h2>
+        <p class="body-copy">It does — about 20% of the variance in a round, according to an OLS model I built for fun. I like golf, data, and the moment a messy dataset finally says something obvious. I also co-authored a peer-reviewed paper on an IoT urban-gardening prototype, which is a sentence I did not expect to write.</p>
+        <p class="body-copy">Outside work: badminton, long walks with a podcast, and a growing collection of half-finished side projects that occasionally become real products.</p>
+      </div>
+      <div class="offclock-card">
+        <span class="mono">PUBLICATION</span>
+        <p class="offclock-pub">AutoPot: An Innovative Urban Gardening with IoT-enabled Watering System</p>
+        <span class="mono muted">MARI, 6(1), 83–90 · 2025 · 2nd of 4 authors</span>
+        <span class="mono muted">e-ISSN 2773-4773</span>
+        <a class="btn btn--sm" href="/resume.pdf" target="_blank" rel="noopener">Full CV <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-cta dark">
+    <div class="wrap about-cta-grid">
+      <h2 class="display">Let's talk.</h2>
+      <div class="about-cta-side">
+        <p>For a project, tell me what's broken. For a role, tell me what the team is building. I reply within a day.</p>
+        <div class="about-actions">
+          <a class="btn btn--accent" href="mailto:haiqalsuderman1810@gmail.com?subject=Hello%20Haiqal">Email me <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--light" href="https://wa.me/60162733055" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-head { padding-top: clamp(28px, 4vw, 48px); }
+  .about-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .about-head-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(28px, 5vw, 80px); align-items: end; padding-top: clamp(28px, 4vw, 48px); }
+  .about-title { font-size: clamp(54px, 8vw, 124px); font-weight: 700; line-height: 0.84; }
+  .about-title span { display: block; }
+  @media (min-width: 901px) { .about-title span { white-space: nowrap; } }
+  .about-title .serif-i { color: var(--accent); text-transform: lowercase; font-size: 0.88em; letter-spacing: -0.03em; }
+  .about-lede { max-width: 50ch; margin-top: 22px; }
+  .about-portrait { margin: 0; border: 1px solid var(--ink); background: var(--paper-deep); }
+  .about-portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; filter: grayscale(1) contrast(1.04); mix-blend-mode: multiply; }
+  .about-portrait figcaption { padding: 5px 8px; border-top: 1px solid var(--line); font-size: 7.5px; color: var(--muted); }
+  .story-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(32px, 6vw, 100px); align-items: start; }
+  .story-lead { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.16; color: var(--ink); margin-bottom: 20px; }
+  .story-main p:not(.story-lead) { font-size: 15.5px; line-height: 1.72; color: var(--ink-soft); margin-bottom: 14px; }
+  .story-side { border-top: 1px solid var(--line-strong); }
+  .side-block { display: grid; gap: 3px; border-bottom: 1px solid var(--line); padding-block: 13px; }
+  .side-block .mono:first-child { color: var(--accent); font-size: 8px; }
+  .side-block p { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1; text-transform: uppercase; }
+  .side-block .muted { font-size: 8px; color: var(--muted); }
+  .timeline { padding-block: clamp(56px, 7vw, 96px); }
+  .timeline-list { display: grid; }
+  .timeline-item { display: grid; grid-template-columns: 100px 1fr; gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--line-dark); }
+  .timeline-item .mono { color: var(--accent); font-size: 9px; }
+  .timeline-item h3 { font-family: var(--display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1; text-transform: uppercase; }
+  .timeline-item p { font-size: 13.5px; line-height: 1.6; color: var(--muted-light); margin-top: 5px; max-width: 68ch; }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .value { background: var(--paper); padding: clamp(18px, 2.6vw, 30px); display: flex; flex-direction: column; gap: 9px; min-height: 200px; }
+  .value .mono { color: var(--accent); font-size: 8px; }
+  .value h3 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 600; line-height: 0.95; }
+  .value p { font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .offclock-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .offclock-title { font-size: clamp(34px, 4.4vw, 58px); font-weight: 600; line-height: 0.94; margin-bottom: 18px; }
+  .offclock-grid .body-copy { max-width: 60ch; margin-bottom: 12px; }
+  .offclock-card { border: 1px solid var(--ink); padding: 22px; background: var(--paper-deep); display: flex; flex-direction: column; gap: 10px; }
+  .offclock-card .mono:first-child { color: var(--accent); font-size: 8px; }
+  .offclock-pub { font-family: var(--serif); font-size: 24px; line-height: 1.16; }
+  .offclock-card .muted { font-size: 8px; }
+  .offclock-card .btn { margin-top: 8px; align-self: flex-start; }
+  .about-cta { padding-block: clamp(56px, 7vw, 96px); }
+  .about-cta-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(30px, 5vw, 80px); align-items: end; }
+  .about-cta h2 { font-size: clamp(56px, 8vw, 118px); font-weight: 600; line-height: 0.84; }
+  .about-cta-side { display: flex; flex-direction: column; gap: 20px; }
+  .about-cta-side p { font-size: 15px; line-height: 1.65; color: #d9d4c8; max-width: 38ch; }
+  .about-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  @media (max-width: 1000px) {
+    .about-head-grid, .story-grid, .offclock-grid, .about-cta-grid { grid-template-columns: 1fr; }
+    .about-portrait { max-width: 360px; }
+  }
+  @media (max-width: 760px) {
+    .about-title { font-size: clamp(48px, 13vw, 76px); }
+    .values-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 76px 1fr; gap: 14px; }
+  }
+</style>

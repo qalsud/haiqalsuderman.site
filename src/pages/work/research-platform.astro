@@ -1,0 +1,68 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import RedactedVisual from '../../components/RedactedVisual.astro';
+---
+
+<CaseLayout
+  index="05"
+  title="Research performance, without leaking data."
+  subtitle="A multi-role assessment platform for a university research programme, where authorization is the architecture. Details under NDA."
+  description="A multi-role research performance assessment platform for Universiti Sains Malaysia (USM). Role-based access control with Laravel Gates and Policies, data scoping, and a PostgreSQL data model. Details under NDA."
+  client="Universiti Sains Malaysia (USM)"
+  year="2026"
+  role="Co-developer (team)"
+  stack={['Laravel', 'React', 'TypeScript', 'PostgreSQL']}
+  nextHref="/work/mainsini/"
+  nextLabel="Book a court. Pay in FPX. Get a pass."
+  nextIndex="06"
+  confidential
+>
+  <RedactedVisual slot="hero" />
+
+  <section id="problem">
+    <p class="eyebrow">01 / PROBLEM</p>
+    <h2>When one platform serves many roles, every query is a boundary.</h2>
+    <p>The platform supports a research performance assessment workflow across multiple roles. Each role sees a different slice of the data: some can review, some can administer, some can only read a scoped subset. A navigation-level check is not enough; the database query itself has to enforce the boundary.</p>
+    <p>The work is under NDA, so the project name, screens, schema, and figures stay private. What can be discussed is the engineering approach — and the part that made it interesting.</p>
+  </section>
+
+  <section id="build">
+    <p class="eyebrow">02 / BUILD</p>
+    <h2>Policies at the query layer, navigation on top.</h2>
+    <ul class="case-list">
+      <li><strong>Role-based access control.</strong> Laravel Gates and Policies define what each role can do, with tests around the boundaries rather than only the happy path.</li>
+      <li><strong>Data scoping.</strong> Queries are constrained to the user's role and scope, so a permitted page cannot become an unintended data export.</li>
+      <li><strong>Role-adaptive navigation.</strong> The frontend changes with the user's permissions, but the server remains the source of truth.</li>
+      <li><strong>PostgreSQL data model.</strong> A relational model for assessment workflows, review states, and the relationships between them.</li>
+      <li><strong>Team delivery.</strong> Co-developed with a team; I contributed across the backend authorization model, data scoping, and the React/Inertia interface.</li>
+    </ul>
+    <div class="case-callout">
+      <span class="mono">WHAT I CAN SHARE</span>
+      <p>The architecture, the authorization model, and the trade-offs. The client, the data, the screens, and the project name are confidential. An architecture walkthrough is available on request.</p>
+    </div>
+  </section>
+
+  <section id="hard">
+    <p class="eyebrow">03 / HARD PART</p>
+    <h2>Authorization is a data problem disguised as a UI problem.</h2>
+    <p>It is easy to hide a menu item. It is harder to guarantee that the endpoint behind it cannot be called, that a list endpoint does not leak a row outside the user's scope, and that a policy stays correct when a new role or review state is added.</p>
+    <p>The approach was to make the policy the single source of truth, scope the query at the model layer, and test the negative cases: the wrong role, the wrong scope, the stale session. The UI follows the policy; it does not define it.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="eyebrow">04 / EVIDENCE</p>
+    <h2>What is public, and what is not.</h2>
+    <p><strong>Public:</strong> the client (USM), the stack, the role, and the engineering approach described here.</p>
+    <p><strong>Withheld:</strong> the project name, screens, schema, data counts, and performance figures. The platform is under NDA. If you are evaluating the work, I can walk through the authorization model and the decisions in a call.</p>
+    <div class="case-quote">
+      “Authorization is not a checkbox. It is a property of every query.”
+      <cite>Working note / USM engagement</cite>
+    </div>
+  </section>
+
+  <section id="next">
+    <p class="eyebrow">05 / WHAT'S NEXT</p>
+    <h2>Policy tests as a habit.</h2>
+    <p>The next step is a reusable policy-test harness that exercises every role against every endpoint, so a new feature cannot ship with an implicit permission. That is the kind of infrastructure that makes a multi-role product safe to grow.</p>
+  </section>
+</CaseLayout>

@@ -1,0 +1,92 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const lines = [
+  { label: 'Client', width: '58%', text: 'Universiti Sains Malaysia (USM)' },
+  { label: 'Engagement', width: '76%' },
+  { label: 'Roles modelled', width: '42%' },
+  { label: 'Access model', width: '64%', text: 'Laravel Gates + Policies' },
+  { label: 'Data layer', width: '48%', text: 'PostgreSQL' },
+  { label: 'Delivery', width: '70%' },
+  { label: 'Screens', width: '84%' },
+  { label: 'Figures', width: '52%' },
+];
+---
+
+<div class:list={['redacted', { 'redacted--compact': compact }]}>
+  <div class="redacted-head">
+    <div>
+      <p class="mono redacted-eyebrow">CASE FILE / 05 · WITHHELD</p>
+      <p class="redacted-title">Research performance,<br /><span class="serif-i">without leaking data.</span></p>
+    </div>
+    <span class="stamp mono">NDA</span>
+  </div>
+
+  <div class="doc">
+    <div class="doc-top mono">
+      <span>USM / RESEARCH ASSESSMENT PLATFORM</span>
+      <span>2026</span>
+    </div>
+    <div class="doc-body">
+      {lines.map((line) => (
+        <div class="doc-line">
+          <span class="doc-label mono">{line.label}</span>
+          {line.text ? <span class="doc-text">{line.text}</span> : <span class="redact" style={`width:${line.width}`}></span>}
+        </div>
+      ))}
+    </div>
+    <div class="doc-foot mono">
+      <span>SCREENS, SCHEMA &amp; FIGURES WITHHELD</span>
+      <span>ARCHITECTURE WALKTHROUGH ON REQUEST</span>
+    </div>
+  </div>
+
+  <p class="redacted-note">
+    A multi-role assessment platform for a university research programme. The
+    engineering story is authorization: role-scoped queries, policy boundaries,
+    and navigation that changes with the user — without exposing another role's data.
+  </p>
+</div>
+
+<style>
+  .redacted {
+    background: var(--paper-deep);
+    color: var(--ink);
+    padding: clamp(18px, 2.4vw, 32px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border: 1px solid var(--line);
+  }
+  .redacted-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+  .redacted-eyebrow { font-size: 8.5px; color: var(--muted); }
+  .redacted-title { font-family: var(--display); font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 0.94; text-transform: uppercase; margin-top: 8px; }
+  .stamp {
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 8px 9px;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    transform: rotate(-7deg);
+    flex: none;
+  }
+  .doc { background: #f7f4ed; border: 1px solid var(--line-strong); padding: clamp(14px, 2vw, 24px); }
+  .doc-top, .doc-foot { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 7.5px; }
+  .doc-top { border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+  .doc-foot { border-top: 1px solid var(--line); padding-top: 9px; }
+  .doc-body { display: grid; gap: 11px; padding-block: 16px; }
+  .doc-line { display: grid; grid-template-columns: 86px 1fr; align-items: center; gap: 10px; min-height: 12px; }
+  .doc-label { font-size: 7px; color: var(--muted); }
+  .doc-text { font-size: 11px; color: var(--ink-soft); }
+  .redact { display: block; height: 9px; background: var(--ink); opacity: 0.9; }
+  .doc-line:nth-child(3) .redact { width: 42% !important; }
+  .redacted-note { font-size: 12px; line-height: 1.6; color: var(--muted); max-width: 54ch; }
+  .redacted--compact .redacted-note { display: none; }
+  @media (max-width: 760px) {
+    .doc-line { grid-template-columns: 70px 1fr; }
+    .doc-foot { flex-direction: column; gap: 4px; }
+  }
+</style>

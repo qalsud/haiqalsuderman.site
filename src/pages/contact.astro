@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Contact" description="Contact Haiqal Suderman — email or WhatsApp for software projects, data work, or roles. Based in Johor, Malaysia. Replies within a day.">
+  <header class="contact-head wrap">
+    <div class="contact-top mono"><span>06 / CONTACT</span><span>JOHOR · MALAYSIA · GMT+8</span></div>
+    <h1 class="display contact-title">Tell me what<br />you're building.</h1>
+    <p class="lede contact-lede">A project, a role, or a second opinion on a system that is not working. Email or WhatsApp is best. I reply within a day.</p>
+  </header>
+
+  <section class="contact-options wrap">
+    <a class="contact-option" href="mailto:haiqalsuderman1810@gmail.com?subject=Hello%20Haiqal">
+      <span class="mono">01 / EMAIL</span>
+      <p class="contact-option-title">haiqalsuderman1810@gmail.com</p>
+      <span class="contact-option-note">Best for detail, documents, and roles.</span>
+      <span class="contact-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="contact-option" href="https://wa.me/60162733055?text=Hi%20Haiqal%2C%20I%27d%20like%20to%20talk." target="_blank" rel="noopener">
+      <span class="mono">02 / WHATSAPP</span>
+      <p class="contact-option-title">+60 16-273 3055</p>
+      <span class="contact-option-note">Best for a quick question or a project intro.</span>
+      <span class="contact-arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <section class="section contact-detail">
+    <div class="wrap detail-grid">
+      <div class="detail-main">
+        <p class="eyebrow">WHAT TO INCLUDE</p>
+        <h2 class="display detail-title">Give me the context, not the pitch.</h2>
+        <div class="detail-cols">
+          <div>
+            <h3 class="mono">FOR A PROJECT</h3>
+            <ul>
+              <li>What the workflow looks like today</li>
+              <li>Who uses it and how often</li>
+              <li>What “working” would look like</li>
+              <li>Your timeline and budget range</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mono">FOR A ROLE</h3>
+            <ul>
+              <li>The role and the team</li>
+              <li>What the first six months look like</li>
+              <li>Where the work is located / remote policy</li>
+              <li>A link to the job description, if there is one</li>
+            </ul>
+          </div>
+        </div>
+        <p class="detail-note">If you're not sure where to start, send one sentence. I'll ask the next question.</p>
+      </div>
+
+      <aside class="detail-side">
+        <div class="detail-row"><span class="mono">EMAIL</span><a href="mailto:haiqalsuderman1810@gmail.com">haiqalsuderman1810@gmail.com</a></div>
+        <div class="detail-row"><span class="mono">WHATSAPP</span><a href="https://wa.me/60162733055" target="_blank" rel="noopener">+60 16-273 3055</a></div>
+        <div class="detail-row"><span class="mono">LINKEDIN</span><a href="https://www.linkedin.com/in/muhammad-haiqal-bin-suderman" target="_blank" rel="noopener">muhammad-haiqal-bin-suderman ↗</a></div>
+        <div class="detail-row"><span class="mono">GITHUB</span><a href="https://github.com/qalsud" target="_blank" rel="noopener">github.com/qalsud ↗</a></div>
+        <div class="detail-row"><span class="mono">LOCATION</span><p>Johor, Malaysia</p></div>
+        <div class="detail-row"><span class="mono">RESPONSE</span><p>Within a day, usually sooner</p></div>
+        <div class="detail-row"><span class="mono">NDA</span><p>Happy to sign one</p></div>
+        <a class="btn btn--solid detail-cv" href="/resume.pdf" target="_blank" rel="noopener">Download CV <span class="arrow" aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="contact-cta dark">
+    <div class="wrap contact-cta-grid">
+      <p class="display">No forms. No funnels. Just a conversation.</p>
+      <div class="contact-cta-actions">
+        <a class="btn btn--accent" href="mailto:haiqalsuderman1810@gmail.com?subject=Hello%20Haiqal">Email me <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn--light" href="https://wa.me/60162733055" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-head { padding-top: clamp(28px, 4vw, 48px); }
+  .contact-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .contact-title { font-size: clamp(64px, 10vw, 158px); font-weight: 700; line-height: 0.82; margin-top: clamp(28px, 4vw, 48px); }
+  .contact-lede { max-width: 48ch; margin-top: 24px; }
+  .contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-block: clamp(30px, 4vw, 48px); }
+  .contact-option { position: relative; border: 1px solid var(--line); padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 12px; min-height: 210px; transition: border-color 200ms var(--ease), background 200ms var(--ease); }
+  .contact-option:hover { border-color: var(--ink); background: var(--paper-deep); }
+  .contact-option .mono:first-child { color: var(--accent); font-size: 8px; }
+  .contact-option-title { font-family: var(--display); font-size: clamp(28px, 3vw, 42px); font-weight: 600; line-height: 0.95; text-transform: none; overflow-wrap: anywhere; }
+  .contact-option-note { font-size: 12.5px; color: var(--muted); margin-top: auto; }
+  .contact-arrow { position: absolute; right: 22px; top: 22px; font-family: var(--display); font-size: 28px; transition: transform 200ms var(--ease); }
+  .contact-option:hover .contact-arrow { transform: translate(4px, -4px); color: var(--accent); }
+  .detail-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .detail-title { font-size: clamp(36px, 4.6vw, 64px); font-weight: 600; line-height: 0.94; margin-top: 10px; max-width: 16ch; }
+  .detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+  .detail-cols h3 { color: var(--accent); font-size: 8px; margin-bottom: 10px; }
+  .detail-cols ul { display: grid; gap: 8px; }
+  .detail-cols li { position: relative; padding-left: 15px; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+  .detail-cols li::before { content: '+'; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); font-size: 10px; }
+  .detail-note { margin-top: 24px; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--muted); }
+  .detail-side { border-top: 1px solid var(--line-strong); }
+  .detail-row { display: grid; gap: 3px; border-bottom: 1px solid var(--line); padding-block: 11px; }
+  .detail-row .mono { color: var(--accent); font-size: 8px; }
+  .detail-row a, .detail-row p { font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+  .detail-row a:hover { color: var(--accent); }
+  .detail-cv { margin-top: 18px; }
+  .contact-cta { padding-block: clamp(56px, 7vw, 96px); }
+  .contact-cta-grid { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .contact-cta .display { font-size: clamp(34px, 4.4vw, 62px); font-weight: 600; line-height: 0.94; max-width: 20ch; }
+  .contact-cta-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  @media (max-width: 1000px) {
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .contact-title { font-size: clamp(56px, 15vw, 88px); }
+    .contact-options { grid-template-columns: 1fr; }
+    .detail-cols { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,202 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProfilerVisual from '../../components/ProfilerVisual.astro';
+import LhdnVisual from '../../components/LhdnVisual.astro';
+import RedactedVisual from '../../components/RedactedVisual.astro';
+import BookingVisual from '../../components/BookingVisual.astro';
+---
+
+<Base title="Work" description="Selected work by Haiqal Suderman: flood-response software for a district government office, a 162-district data science dashboard, an LHDN reconciliation engine, a kindergarten platform, a university research platform, and a sports booking product.">
+  <header class="work-head wrap">
+    <div class="work-top mono"><span>SELECTED WORK / 2026</span><span>06 CASE STUDIES</span></div>
+    <h1 class="display work-title">Six systems.<br /><span class="serif-i">One through-line.</span></h1>
+    <div class="work-intro">
+      <p class="lede">Software that survives real operations: government flood response, university research, kindergarten fees, LHDN reconciliation, and court bookings. Some of it is client work; some of it is mine.</p>
+      <div class="work-filters" role="group" aria-label="Filter projects">
+        <button class="filter is-active mono" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter mono" type="button" data-filter="data" aria-pressed="false">Data &amp; ML</button>
+        <button class="filter mono" type="button" data-filter="software" aria-pressed="false">Software</button>
+        <button class="filter mono" type="button" data-filter="client" aria-pressed="false">Client work</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="work-list wrap">
+    <div class="work-item" data-category="client software">
+      <ProjectCard
+        href="/work/adis-pontian/"
+        index="01"
+        title="Flood response, without the paper."
+        client="Pejabat Daerah Pontian / MPC"
+        year="2026"
+        blurb="A disaster-response platform for a district office: victim registration, shelter occupancy, aid distribution, audit trails, and AI-assisted data cleanup."
+        tags={['Laravel', 'MySQL', 'RBAC', 'AI']}
+        image="/images/adis-dashboard.webp"
+        imageAlt="ADIS flood response dashboard"
+      />
+    </div>
+
+    <div class="work-item" data-category="data software">
+      <ProjectCard
+        href="/work/district-profiler/"
+        index="02"
+        title="162 districts, three economic realities."
+        client="Personal data science"
+        year="2026"
+        blurb="A dashboard that clusters Malaysian districts from live OpenDOSM data, then predicts poverty with a Random Forest and a reproducible ML pipeline."
+        tags={['Python', 'scikit-learn', 'PCA', 'Streamlit']}
+      >
+        <ProfilerVisual slot="visual" compact />
+      </ProjectCard>
+    </div>
+
+    <div class="work-item" data-category="data software">
+      <ProjectCard
+        href="/work/lhdn-reconciliation/"
+        index="03"
+        title="Every invoice, accounted for."
+        client="Personal data engineering"
+        year="2026"
+        blurb="A two-pass reconciliation engine that matches a general ledger against LHDN e-invoices, scores anomalies, and writes a multi-tab audit workbook."
+        tags={['Python', 'pandas', 'IsolationForest', 'OpenAI']}
+        dark
+      >
+        <LhdnVisual slot="visual" compact />
+      </ProjectCard>
+    </div>
+
+    <div class="work-item" data-category="client software">
+      <ProjectCard
+        href="/work/ppak-connect/"
+        index="04"
+        title="One login for the whole kindergarten."
+        client="PPAK UTHM"
+        year="2026"
+        blurb="A bilingual management platform for two early-childhood centres — admin, teachers, and parents, with fees, receipts, attendance, and a 36-test CI pipeline."
+        tags={['Laravel', 'React', 'Stripe', 'Pest']}
+        image="/images/ppak-admin.webp"
+        imageAlt="PPAK UTHM Connect admin dashboard"
+      />
+    </div>
+
+    <div class="work-item" data-category="client software data">
+      <ProjectCard
+        href="/work/research-platform/"
+        index="05"
+        title="Research performance, without leaking data."
+        client="Universiti Sains Malaysia"
+        year="2026"
+        blurb="A multi-role assessment platform where authorization is the architecture: policy-scoped queries, role-adaptive navigation, and a PostgreSQL data model."
+        tags={['Laravel', 'PostgreSQL', 'RBAC', 'NDA']}
+      >
+        <RedactedVisual slot="visual" compact />
+      </ProjectCard>
+    </div>
+
+    <div class="work-item" data-category="software">
+      <ProjectCard
+        href="/work/mainsini/"
+        index="06"
+        title="Book a court. Pay in FPX. Get a pass."
+        client="MainSini.my"
+        year="2026"
+        blurb="A booking platform for four sports with real-time slot holds, ToyyibPay FPX, QR passes, owner dashboards, and peak pricing."
+        tags={['Laravel API', 'Vue 3', 'FPX', 'PWA']}
+      >
+        <BookingVisual slot="visual" compact />
+      </ProjectCard>
+    </div>
+  </section>
+
+  <section class="more-work wrap" id="more">
+    <p class="mono more-label">ALSO SHIPPED</p>
+    <div class="more-grid">
+      <div class="more-item">
+        <span class="mono">HallFinder.my</span>
+        <p>Event hall marketplace with customer bookings, owner listings, an 8% platform commission, FPX split payments, and Leaflet maps.</p>
+        <span class="mono muted">LARAVEL · FILAMENT · LIVEWIRE · 2026</span>
+      </div>
+      <div class="more-item">
+        <span class="mono">BengkelERP</span>
+        <p>Workshop ERP for SME car garages: job cards, automatic parts-stock deduction, low-stock alerts, and mechanic payroll with printable payslips.</p>
+        <span class="mono muted">LARAVEL · FILAMENT · MYSQL · 2026</span>
+      </div>
+      <div class="more-item">
+        <span class="mono">TakCurry</span>
+        <p>A cross-platform social event app built as a 3-day MVP: Firebase Auth/Firestore, Google Maps discovery, in-event chat, and Razorpay.</p>
+        <span class="mono muted">FLUTTER · FIREBASE · 2026</span>
+      </div>
+      <div class="more-item">
+        <span class="mono">Emrest</span>
+        <p>A training and consultancy site rebuild using the organisation's own catalogue and copy, with Filament admin and certificate verification.</p>
+        <span class="mono muted">SITE REBUILD · 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-cta dark">
+    <div class="wrap work-cta-grid">
+      <p class="display">Want the short version?</p>
+      <div class="work-cta-actions">
+        <a class="btn btn--accent" href="/for-business/">For a project <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn--light" href="/for-employers/">For a role <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .work-head { padding-top: clamp(28px, 4vw, 48px); }
+  .work-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .work-title { font-size: clamp(56px, 9vw, 138px); font-weight: 700; line-height: 0.84; margin-top: clamp(24px, 4vw, 44px); }
+  .work-title .serif-i { color: var(--accent); text-transform: none; font-size: 0.62em; letter-spacing: -0.03em; }
+  .work-intro { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: end; margin-top: clamp(24px, 4vw, 40px); border-top: 1px solid var(--line); padding-top: 20px; }
+  .work-intro .lede { max-width: 58ch; }
+  .work-filters { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .filter { border: 1px solid var(--line); background: transparent; padding: 7px 10px; font-size: 9px; cursor: pointer; transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease); }
+  .filter:hover { border-color: var(--ink); }
+  .filter.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .work-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-block: clamp(32px, 5vw, 56px); }
+  .work-item.is-hidden { display: none; }
+  .more-work { padding-bottom: clamp(48px, 7vw, 90px); }
+  .more-label { color: var(--muted); font-size: 9px; margin-bottom: 16px; }
+  .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .more-item { background: var(--paper); padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; }
+  .more-item .mono:first-child { font-size: 10px; }
+  .more-item p { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+  .more-item .muted { margin-top: auto; font-size: 7.5px; }
+  .work-cta { padding-block: clamp(36px, 5vw, 64px); }
+  .work-cta-grid { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .work-cta .display { font-size: clamp(32px, 4vw, 54px); font-weight: 600; }
+  .work-cta-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .work-intro { grid-template-columns: 1fr; }
+    .work-filters { justify-content: flex-start; }
+    .work-list { grid-template-columns: 1fr; }
+    .more-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .work-title { font-size: clamp(48px, 14vw, 76px); }
+    .work-title .serif-i { display: block; margin-top: 6px; }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const items = document.querySelectorAll<HTMLElement>('.work-item');
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter || 'all';
+      buttons.forEach((b) => {
+        const active = b === button;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      items.forEach((item) => {
+        const categories = (item.dataset.category || '').split(' ');
+        item.classList.toggle('is-hidden', filter !== 'all' && !categories.includes(filter));
+      });
+    });
+  });
+</script>

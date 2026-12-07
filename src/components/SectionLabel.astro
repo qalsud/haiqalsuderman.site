@@ -1,0 +1,39 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  href?: string;
+  linkLabel?: string;
+  dark?: boolean;
+}
+const { index, label, href, linkLabel = 'View all', dark = false } = Astro.props;
+---
+
+<div class:list={['section-label', { 'section-label--dark': dark }]}>
+  <p class="mono"><span class="section-index">{index}</span> {label}</p>
+  {href && (
+    <a class="section-link mono" href={href}>
+      {linkLabel} <span aria-hidden="true">↗</span>
+    </a>
+  )}
+</div>
+
+<style>
+  .section-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .section-label .mono { color: var(--muted); font-size: 10px; }
+  .section-index { color: var(--accent); margin-right: 8px; }
+  .section-link { color: var(--ink); transition: color 180ms var(--ease); white-space: nowrap; }
+  .section-link:hover { color: var(--accent); }
+  .section-label--dark { border-color: var(--line-dark); }
+  .section-label--dark .mono { color: var(--muted-light); }
+  .section-label--dark .section-link { color: var(--paper); }
+  .section-label--dark .section-link:hover { color: var(--accent); }
+</style>

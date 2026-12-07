@@ -1,0 +1,58 @@
+---
+interface Props {
+  items?: string[];
+  dark?: boolean;
+}
+const {
+  items = [
+    'Laravel',
+    'React',
+    'TypeScript',
+    'Python',
+    'PostgreSQL',
+    'scikit-learn',
+    'Streamlit',
+    'Docker',
+  ],
+  dark = false,
+} = Astro.props;
+const row = [...items, ...items];
+---
+
+<div class:list={['ticker', { 'ticker--dark': dark }]} aria-hidden="true">
+  <div class="ticker-track">
+    {row.map((item) => (
+      <span class="ticker-item mono">{item} <i></i></span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    padding-block: 12px;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding-right: 22px;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .ticker-item i { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; display: inline-block; }
+  .ticker--dark { background: var(--ink); border-color: var(--line-dark); }
+  .ticker--dark .ticker-item { color: var(--muted-light); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+</style>

@@ -1,0 +1,97 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+---
+
+<CaseLayout
+  index="04"
+  title="One login for the whole kindergarten."
+  subtitle="A bilingual management platform for two UTHM early-childhood centres — admin, teachers, and parents, with attendance, fees, receipts, and a tested CI pipeline."
+  description="PPAK UTHM Connect: a Laravel 12 + Inertia/React platform for two early-childhood centres. Role-based access for admin, teachers, and parents, Stripe payments, PDF receipts, 36 Pest tests, and a Dockerized GitHub Actions pipeline."
+  client="PPAK UTHM"
+  year="2026"
+  role="Freelance developer"
+  stack={['Laravel 12', 'Inertia', 'React', 'Stripe', 'Pest']}
+  nextHref="/work/research-platform/"
+  nextLabel="Research performance, without leaking data."
+  nextIndex="05"
+>
+  <div slot="hero" class="ppak-hero">
+    <figure class="desktop"><img src="/images/ppak-admin.webp" alt="PPAK UTHM Connect admin dashboard" /></figure>
+    <div class="phones">
+      <figure><img src="/images/ppak-mobile-dashboard.webp" alt="PPAK mobile admin dashboard" /></figure>
+      <figure><img src="/images/ppak-mobile-payments.webp" alt="PPAK mobile invoices screen" /></figure>
+      <figure><img src="/images/ppak-mobile-students.webp" alt="PPAK mobile student list" /></figure>
+    </div>
+  </div>
+
+  <section id="problem">
+    <p class="eyebrow">01 / PROBLEM</p>
+    <h2>Two centres, three roles, and a lot of paper in between.</h2>
+    <p>PPAK UTHM runs two early-childhood centres. Administrators manage registrations and fees, teachers record attendance and daily progress, and parents need to see what happened to their child — in Bahasa Malaysia or English, usually from a phone.</p>
+    <p>The existing workflow was a mix of paper forms, spreadsheets, and WhatsApp. Fees were reconciled by hand, receipts were manual, and a parent asking “did my child eat lunch?” meant a message to a teacher who was already busy with the class.</p>
+  </section>
+
+  <section id="build">
+    <p class="eyebrow">02 / BUILD</p>
+    <h2>One role-based product, not three disconnected tools.</h2>
+    <ul class="case-list">
+      <li><strong>Single role-based login.</strong> Admin, teacher, and parent accounts share one product but see different navigation, data, and actions; a bilingual BM/EN interface sits on top.</li>
+      <li><strong>Attendance with health screening.</strong> Daily check-in records temperature and health notes, with watermarked check-out photos and a parent-facing daily update.</li>
+      <li><strong>Fees that account for themselves.</strong> Fee catalogue → billing run → invoice → payment/refund, with versioned fee schedules, per-centre overrides, Stripe Checkout, webhooks, and PDF receipts.</li>
+      <li><strong>An audit trail, not a guess.</strong> Every fee and registration change is written to a CSV-exportable audit trail, so the centre can answer “who changed this and when?”</li>
+      <li><strong>Realtime, installable.</strong> Reverb notifications for messages and approvals, a PWA shell for phones, and a 36-test Pest suite behind a Dockerized GitHub Actions pipeline.</li>
+    </ul>
+    <div class="metric-grid">
+      <div class="metric"><strong>02</strong><span>Centres</span></div>
+      <div class="metric"><strong>03</strong><span>User roles</span></div>
+      <div class="metric"><strong>36</strong><span>Pest tests</span></div>
+    </div>
+  </section>
+
+  <section id="hard">
+    <p class="eyebrow">03 / HARD PART</p>
+    <h2>Money and permissions are where products go to die.</h2>
+    <div class="case-callout">
+      <span class="mono">THE HARD PART</span>
+      <p>Fees change between terms and differ by centre, but old invoices cannot change with them. The platform versions fee schedules, stores the resolved amount on each invoice, and keeps refunds and receipts tied to the original payment. On the permission side, a parent should never see another family's child — the policy layer enforces that at the query, not just the navigation.</p>
+    </div>
+    <p>The second challenge was making a bilingual, admin-heavy product work on a phone. Parents do not read manuals. The mobile views prioritise the child, the day, and the next payment; the admin views keep the full table for the office.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="eyebrow">04 / EVIDENCE</p>
+    <h2>Built to be handed over.</h2>
+    <p>The build includes demo seed data, role-specific test accounts, a deployment guide, a security audit, and a test suite that runs in CI. That handover material matters as much as the screens: a client should be able to run the system after the developer leaves.</p>
+    <div class="case-media-grid">
+      <figure class="case-figure">
+        <img src="/images/ppak-mobile-dashboard.webp" alt="PPAK mobile dashboard" loading="lazy" />
+        <figcaption>Mobile / admin dashboard</figcaption>
+      </figure>
+      <figure class="case-figure">
+        <img src="/images/ppak-mobile-payments.webp" alt="PPAK mobile invoices" loading="lazy" />
+        <figcaption>Mobile / invoices and receipts</figcaption>
+      </figure>
+    </div>
+    <p><strong>Stack:</strong> Laravel 12, Inertia.js, React 18, TypeScript, Tailwind CSS v4, shadcn/ui, MySQL, Stripe, Pest, Docker, GitHub Actions.</p>
+  </section>
+
+  <section id="next">
+    <p class="eyebrow">05 / WHAT'S NEXT</p>
+    <h2>Less admin, more classroom.</h2>
+    <p>The next iteration is a payment reconciliation dashboard that matches Stripe payouts to invoices automatically, and e-signatures for incident reports so the last paper form in the centre disappears.</p>
+  </section>
+</CaseLayout>
+
+<style>
+  .ppak-hero { padding: 10px; background: var(--paper-deep); display: grid; gap: 10px; }
+  .ppak-hero figure { margin: 0; border: 1px solid var(--line); background: #fff; overflow: hidden; }
+  .ppak-hero .desktop { aspect-ratio: 16 / 9; }
+  .ppak-hero .desktop img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .ppak-hero .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ppak-hero .phones figure { aspect-ratio: 390 / 700; }
+  .ppak-hero .phones img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  @media (max-width: 760px) {
+    .ppak-hero .desktop { aspect-ratio: 4 / 3; }
+    .ppak-hero .phones figure { aspect-ratio: 390 / 760; }
+  }
+</style>

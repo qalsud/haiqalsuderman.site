@@ -1,0 +1,136 @@
+{
+ "gl_total": 60,
+ "lhdn_total": 53,
+ "matched": 44,
+ "unsubmitted": 8,
+ "mismatch": 5,
+ "missing_uuid": 4,
+ "exact": 44,
+ "fuzzy": 0,
+ "amount_matched": 17229.32,
+ "amount_unsubmitted": 5696.85,
+ "amount_mismatch_variance": -39.83,
+ "amount_missing_uuid": 1464.44,
+ "rows": [
+  {
+   "bucket": "Matched",
+   "ref": "501871",
+   "lhdn_ref": "501871",
+   "total": 658.0,
+   "sst_gl": 37.25,
+   "sst_lhdn": 37.25,
+   "variance": 0.0,
+   "stage": "Pass1_Exact"
+  },
+  {
+   "bucket": "Matched",
+   "ref": "501872",
+   "lhdn_ref": "501872",
+   "total": 18.41,
+   "sst_gl": 1.04,
+   "sst_lhdn": 1.04,
+   "variance": 0.0,
+   "stage": "Pass1_Exact"
+  },
+  {
+   "bucket": "Matched",
+   "ref": "501874",
+   "lhdn_ref": "501874",
+   "total": 2613.62,
+   "sst_gl": 147.94,
+   "sst_lhdn": 147.94,
+   "variance": 0.0,
+   "stage": "Pass1_Exact"
+  },
+  {
+   "bucket": "Unsubmitted_Sales",
+   "ref": "501879",
+   "lhdn_ref": "",
+   "total": 224.81,
+   "sst_gl": 12.73,
+   "sst_lhdn": null,
+   "variance": null,
+   "stage": "Unmatched"
+  },
+  {
+   "bucket": "Unsubmitted_Sales",
+   "ref": "501886",
+   "lhdn_ref": "",
+   "total": 194.22,
+   "sst_gl": 10.99,
+   "sst_lhdn": null,
+   "variance": null,
+   "stage": "Unmatched"
+  },
+  {
+   "bucket": "Unsubmitted_Sales",
+   "ref": "501893",
+   "lhdn_ref": "",
+   "total": 254.64,
+   "sst_gl": 14.41,
+   "sst_lhdn": null,
+   "variance": null,
+   "stage": "Unmatched"
+  },
+  {
+   "bucket": "SST_Rate_Mismatch",
+   "ref": "501876",
+   "lhdn_ref": "501876",
+   "total": 150.64,
+   "sst_gl": 8.53,
+   "sst_lhdn": 11.37,
+   "variance": -2.84,
+   "stage": "Pass1_Exact"
+  },
+  {
+   "bucket": "SST_Rate_Mismatch",
+   "ref": "501888",
+   "lhdn_ref": "501888",
+   "total": 321.34,
+   "sst_gl": 18.19,
+   "sst_lhdn": 24.25,
+   "variance": -6.06,
+   "stage": "Pass1_Exact"
+  },
+  {
+   "bucket": "SST_Rate_Mismatch",
+   "ref": "501899",
+   "lhdn_ref": "501899",
+   "total": 1089.98,
+   "sst_gl": 61.7,
+   "sst_lhdn": 82.26,
+   "variance": -20.56,
+   "stage": "Pass1_Exact"
+  },
+  {
+   "bucket": "Missing_UUID",
+   "ref": "501881",
+   "lhdn_ref": "501881-R",
+   "total": 294.6,
+   "sst_gl": 16.68,
+   "sst_lhdn": 16.68,
+   "variance": 0.0,
+   "stage": "Pass2_Fuzzy"
+  },
+  {
+   "bucket": "Missing_UUID",
+   "ref": "501894",
+   "lhdn_ref": "501894-R",
+   "total": 181.8,
+   "sst_gl": 10.29,
+   "sst_lhdn": 10.29,
+   "variance": 0.0,
+   "stage": "Pass2_Fuzzy"
+  },
+  {
+   "bucket": "Missing_UUID",
+   "ref": "501925",
+   "lhdn_ref": "501925-R",
+   "total": 988.04,
+   "sst_gl": 55.93,
+   "sst_lhdn": 55.93,
+   "variance": 0.0,
+   "stage": "Pass2_Fuzzy"
+  }
+ ]
+}

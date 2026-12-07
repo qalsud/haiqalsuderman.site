@@ -1,0 +1,91 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+---
+
+<CaseLayout
+  index="01"
+  title="Flood response, without the paper."
+  subtitle="A disaster-response platform for a district office — victim registration, shelter occupancy, aid distribution, audit trails, and AI-assisted data cleanup."
+  description="ADIS Pontian: a flood disaster management system built for Pejabat Daerah Pontian with MPC Malaysia. Registration, shelter occupancy, aid distribution, audit logging, AI duplicate detection, and PDF reporting."
+  client="Pejabat Daerah Pontian / MPC"
+  year="2026"
+  role="Design & full-stack development"
+  stack={['Laravel 12', 'MySQL', 'Tailwind', 'Chart.js', 'Python']}
+  nextHref="/work/district-profiler/"
+  nextLabel="162 districts, three economic realities."
+  nextIndex="02"
+>
+  <div slot="hero" class="adis-hero">
+    <figure><img src="/images/adis-dashboard.webp" alt="ADIS officer dashboard with live shelter, victim, and capacity statistics" /></figure>
+    <figure><img src="/images/adis-landing.webp" alt="ADIS public landing page for flood victim registration" /></figure>
+  </div>
+
+  <section id="problem">
+    <p class="eyebrow">01 / PROBLEM</p>
+    <h2>When the flood comes, the paperwork shouldn't.</h2>
+    <p>Pontian is a coastal district in Johor with 11 <em>mukim</em> and a recurring flood season. The response workflow was split across paper forms, spreadsheets, WhatsApp groups, and phone calls: register a family, confirm eligibility, assign a shelter, track occupancy, distribute aid, and produce a report for the district office.</p>
+    <p>Every handoff introduced a gap. Two officers could assign the same shelter bed. A duplicate family record could receive aid twice. The report at the end of the day was reconstructed from memory and paper. The district office needed one system that four different roles could use under pressure — without losing the audit trail.</p>
+  </section>
+
+  <section id="build">
+    <p class="eyebrow">02 / BUILD</p>
+    <h2>One workflow, four roles, every write logged.</h2>
+    <ul class="case-list">
+      <li><strong>Public registration + status checks.</strong> Families can register before or during a flood, then check their registration, aid, and shelter assignment.</li>
+      <li><strong>Officer portal with role-based access.</strong> Four government roles see different dashboards and actions, backed by policy checks and audit logs on every write.</li>
+      <li><strong>Atomic shelter occupancy.</strong> Check-in and check-out use database-level increment and decrement operations, so concurrent officers cannot oversell a shelter.</li>
+      <li><strong>AI assistant + data quality.</strong> A duplicate-detection pass flags likely victim records, explains the match, and supports a one-click merge; an AI assistant answers operational questions from live data.</li>
+      <li><strong>Reporting that closes the day.</strong> Role-specific KPI dashboards with Chart.js and a seven-section PDF report generator for the district office.</li>
+    </ul>
+    <div class="metric-grid">
+      <div class="metric"><strong>04</strong><span>Government roles</span></div>
+      <div class="metric"><strong>11</strong><span>Mukim covered</span></div>
+      <div class="metric"><strong>07</strong><span>Report sections</span></div>
+    </div>
+  </section>
+
+  <section id="hard">
+    <p class="eyebrow">03 / HARD PART</p>
+    <h2>Concurrency and trust, not CRUD.</h2>
+    <div class="case-callout">
+      <span class="mono">THE HARD PART</span>
+      <p>A shelter counter is a shared resource. Two officers checking in two families at the same moment must not push a centre past capacity, and every change must be attributable. The system uses atomic database operations for occupancy and writes an audit entry for each state change — the boring correctness that makes a high-stakes tool trustworthy.</p>
+    </div>
+    <p>The second hard part was data quality. Real flood registration produces misspelled names, reused IC numbers, and families split across shelters. The duplicate-detection module is deliberately conservative: it surfaces candidates with a reason, then asks a human to merge. Automation handles the sorting; people keep the decision.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="eyebrow">04 / EVIDENCE</p>
+    <h2>Built for the district, not a demo.</h2>
+    <p>The officer dashboard shows the live operational picture: active victims, open shelters, pending verifications, capacity, and the day's registrations. The public site gives families a clear way in without exposing the officer workflow.</p>
+    <div class="case-media-grid">
+      <figure class="case-figure">
+        <img src="/images/adis-dashboard.webp" alt="ADIS dashboard" loading="lazy" />
+        <figcaption>Officer dashboard / live operations</figcaption>
+      </figure>
+      <figure class="case-figure">
+        <img src="/images/adis-landing.webp" alt="ADIS public landing page" loading="lazy" />
+        <figcaption>Public portal / registration and status</figcaption>
+      </figure>
+    </div>
+    <p>Built for Pejabat Daerah Pontian in collaboration with Malaysia Productivity Corporation (MPC), as a final-year project with a real client workflow.</p>
+  </section>
+
+  <section id="next">
+    <p class="eyebrow">05 / WHAT'S NEXT</p>
+    <h2>Offline-first for the worst day.</h2>
+    <p>Flood response often happens where connectivity is weakest. The next iteration is an offline-first shelter mode with queued writes and an SMS fallback for registration, so the system keeps working when the network does not.</p>
+  </section>
+</CaseLayout>
+
+<style>
+  .adis-hero { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 10px; padding: 10px; background: var(--paper-deep); }
+  .adis-hero figure { margin: 0; border: 1px solid var(--line); background: #fff; overflow: hidden; }
+  .adis-hero img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .adis-hero figure:first-child { aspect-ratio: 16 / 10; }
+  .adis-hero figure:last-child { aspect-ratio: 4 / 5; }
+  @media (max-width: 760px) {
+    .adis-hero { grid-template-columns: 1fr; }
+    .adis-hero figure:last-child { aspect-ratio: 16 / 9; }
+  }
+</style>

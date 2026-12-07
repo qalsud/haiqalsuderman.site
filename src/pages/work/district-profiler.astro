@@ -1,0 +1,76 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import ProfilerVisual from '../../components/ProfilerVisual.astro';
+---
+
+<CaseLayout
+  index="02"
+  title="162 districts, three economic realities."
+  subtitle="A data science dashboard that clusters Malaysian districts from live OpenDOSM data, then predicts poverty, unemployment, and income brackets."
+  description="Malaysian District Socioeconomic Profiler: K-Means and PCA on live OpenDOSM data, Random Forest poverty prediction (R² 0.698), a vulnerability index, and an interactive dashboard covering 162 districts."
+  client="Personal data science"
+  year="2026"
+  role="Data science, ML & product"
+  stack={['Python', 'pandas', 'scikit-learn', 'Streamlit', 'Plotly']}
+  nextHref="/work/lhdn-reconciliation/"
+  nextLabel="Every invoice, accounted for."
+  nextIndex="03"
+>
+  <ProfilerVisual slot="hero" />
+
+  <section id="problem">
+    <p class="eyebrow">01 / PROBLEM</p>
+    <h2>Malaysia has 160+ districts. Spreadsheets can't see the pattern.</h2>
+    <p>District-level socioeconomic data is published across separate surveys and years: household income and expenditure, labour force, and basic amenities. Comparing districts by hand means stitching together CSVs, normalising district names, and picking a handful of indicators — which makes it hard to see which districts are actually alike.</p>
+    <p>The goal was a reproducible pipeline that could answer three questions: what economic archetypes exist, which districts look like each other, and where is poverty higher than the indicators would predict?</p>
+  </section>
+
+  <section id="build">
+    <p class="eyebrow">02 / BUILD</p>
+    <h2>Ingest, cluster, predict, explain.</h2>
+    <ul class="case-list">
+      <li><strong>Live ingestion.</strong> Pulls HIES, Labour Force Survey, and amenities data from the OpenDOSM API, normalises district aliases, merges the surveys, and caches the result.</li>
+      <li><strong>Unsupervised structure.</strong> Standardises seven indicators, runs K-Means with an adjustable K, projects the result to two dimensions with PCA, and names each cluster from its centroid profile.</li>
+      <li><strong>Supervised models.</strong> Random Forest, Gradient Boosting, and Linear Regression predict poverty and unemployment; a classifier assigns districts to income brackets using a time-based train/test split.</li>
+      <li><strong>Interpretation.</strong> Feature importance, actual-vs-predicted plots, and a composite vulnerability index built from model residuals — so the output is not just a cluster label.</li>
+      <li><strong>Product layer.</strong> A Streamlit dashboard with a choropleth map, radar comparison, twin finder, cluster profiles, and CSV export.</li>
+    </ul>
+    <div class="metric-grid">
+      <div class="metric"><strong>162</strong><span>Districts analysed</span></div>
+      <div class="metric"><strong>03</strong><span>Economic clusters</span></div>
+      <div class="metric"><strong>75.9%</strong><span>PCA variance retained</span></div>
+    </div>
+  </section>
+
+  <section id="hard">
+    <p class="eyebrow">03 / HARD PART</p>
+    <h2>The data fought back before the models could.</h2>
+    <div class="case-callout">
+      <span class="mono">THE HARD PART</span>
+      <p>District names are not consistent across surveys — “Ulu Langat” and “Hulu Langat”, “S.P. Selatan” and “Seberang Perai Selatan”, and a dozen other aliases. Merge on the raw name and the dataset quietly loses districts. The pipeline normalises names before every join, then validates that each district still has a complete feature vector.</p>
+    </div>
+    <p>Cluster labels are arbitrary numbers. Naming them required reading the centroids rather than trusting the index: the highest-income cluster is a metro hub, the poorest remaining cluster is rural and high-poverty, and the middle is the suburbs. The same discipline applies to the models: a good R² is not an explanation, so feature importance and residuals are part of the output.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="eyebrow">04 / EVIDENCE</p>
+    <h2>A model you can interrogate.</h2>
+    <p>The poverty model is trained on 2022 district data and tested on 2024 data, which is a harder and more honest split than a random shuffle. On the 2024 holdout it reaches <strong>R² 0.698</strong>, <strong>MAE 3.24 percentage points</strong>, and a five-fold cross-validated R² of <strong>0.735</strong> on the training years.</p>
+    <div class="metric-grid">
+      <div class="metric"><strong>0.698</strong><span>Test R²</span></div>
+      <div class="metric"><strong>3.24%</strong><span>Mean absolute error</span></div>
+      <div class="metric"><strong>0.735</strong><span>5-fold CV R²</span></div>
+    </div>
+    <p>The vulnerability index ranks the districts whose actual poverty is highest relative to what the model expects. That is the useful part for policy: not “which district is poor” — the data already says that — but “where are the indicators missing something?”</p>
+    <div class="case-media-grid">
+      <a class="btn" href="https://malaysia-district-profiler-irvqp4zbpzyq99vk8fecp3.streamlit.app/" target="_blank" rel="noopener">Live dashboard <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://github.com/qalsud/malaysia-district-profiler" target="_blank" rel="noopener">Source code <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section id="next">
+    <p class="eyebrow">05 / WHAT'S NEXT</p>
+    <h2>From a snapshot to a monitoring tool.</h2>
+    <p>The next step is to make the pipeline run when new survey years are published, add uncertainty intervals around the predictions, and expose the district profiles as a static, linkable report so a policy analyst can share one district without opening the whole app.</p>
+  </section>
+</CaseLayout>

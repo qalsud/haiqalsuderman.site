@@ -1,0 +1,278 @@
+---
+import data from '../data/profiler-data.json';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const W = 1000;
+const H = compact ? 360 : 640;
+const pad = { l: 44, r: 24, t: 26, b: 42 };
+const xs = data.points.map((p) => p.x);
+const ys = data.points.map((p) => p.y);
+const span = (v: number[], padRatio = 0.08) => {
+  const min = Math.min(...v);
+  const max = Math.max(...v);
+  const d = max - min || 1;
+  return [min - d * padRatio, max + d * padRatio] as const;
+};
+const [x0, x1] = span(xs);
+const [y0, y1] = span(ys);
+const sx = (x: number) => pad.l + ((x - x0) / (x1 - x0)) * (W - pad.l - pad.r);
+const sy = (y: number) => H - pad.b - ((y - y0) / (y1 - y0)) * (H - pad.t - pad.b);
+
+const palette: Record<string, string> = {
+  'High-Income Metro Hubs': '#f3f0e9',
+  'Middle-Income Towns & Suburbs': '#e5481b',
+  'Rural & High-Poverty Districts': '#93a57f',
+};
+const order = [
+  'High-Income Metro Hubs',
+  'Middle-Income Towns & Suburbs',
+  'Rural & High-Poverty Districts',
+];
+const groups = order.map((name) => ({
+  name,
+  color: palette[name] || '#f3f0e9',
+  points: data.points.filter((p) => p.c === name),
+  meta: data.clusters.find((c) => c.name === name),
+}));
+
+const featureLabels: Record<string, string> = {
+  u_rate: 'Unemployment rate',
+  income_median: 'Median income',
+  expenditure_mean: 'Mean expenditure',
+  piped_water: 'Piped water access',
+  income_mean: 'Mean income',
+  gini: 'Gini coefficient',
+  electricity: 'Electricity access',
+  p_rate: 'Participation rate',
+};
+const topFeatures = data.ml.features.slice(0, 6);
+const maxFeature = Math.max(...topFeatures.map((f) => f.v));
+---
+
+<div class:list={['pca-panel', { 'pca-panel--compact': compact }]} data-profiler>
+  <div class="pca-head">
+    <div>
+      <p class="mono pca-eyebrow"><span class="dot"></span> OPEN DOSM / HIES + LFS / 2024</p>
+      <p class="pca-title">Economic DNA of <span class="serif-i">162 districts</span></p>
+    </div>
+    <div class="pca-stats">
+      <div><strong>{data.districts}</strong><span>districts</span></div>
+      <div><strong>3</strong><span>clusters</span></div>
+      <div><strong>{data.variance}%</strong><span>PCA variance</span></div>
+    </div>
+  </div>
+
+  <div class="pca-chart-wrap">
+    <div class="pca-hint mono">Hover a point</div>
+    <svg
+      class="pca-chart"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="PCA scatter plot of 162 Malaysian districts grouped into three economic clusters. Hover a point to see its district profile."
+    >
+      <g class="grid">
+        {[0, 1, 2, 3, 4].map((i) => {
+          const y = pad.t + (i / 4) * (H - pad.t - pad.b);
+          return <line x1={pad.l} x2={W - pad.r} y1={y} y2={y} />;
+        })}
+        {[0, 1, 2, 3, 4].map((i) => {
+          const x = pad.l + (i / 4) * (W - pad.l - pad.r);
+          return <line y1={pad.t} y2={H - pad.b} x1={x} x2={x} />;
+        })}
+      </g>
+      <text class="axis-label" x={pad.l} y={H - 14}>PCA 1 →</text>
+      <text class="axis-label" x={W - pad.r} y={H - 14} text-anchor="end">← PCA 2</text>
+      {groups.map((g) => (
+        <g class="cluster-group">
+          {g.points.map((p) => (
+            <circle
+              class="pt"
+              cx={sx(p.x)}
+              cy={sy(p.y)}
+              r={g.name === 'Middle-Income Towns & Suburbs' ? 4.1 : 4.6}
+              fill={g.color}
+              data-name={p.n}
+              data-state={p.s}
+              data-cluster={p.c}
+              data-income={p.inc}
+              data-poverty={p.pov}
+              data-unemployment={p.une}
+            >
+              <title>{p.n}, {p.s} — {p.c}</title>
+            </circle>
+          ))}
+        </g>
+      ))}
+    </svg>
+    <div class="pca-tooltip" role="status" aria-live="polite" hidden>
+      <p class="tooltip-name"></p>
+      <p class="tooltip-state mono"></p>
+      <div class="tooltip-grid">
+        <div><span>Income</span><strong class="tooltip-income"></strong></div>
+        <div><span>Poverty</span><strong class="tooltip-poverty"></strong></div>
+        <div><span>Unemp.</span><strong class="tooltip-unemp"></strong></div>
+      </div>
+      <p class="tooltip-cluster mono"></p>
+    </div>
+  </div>
+
+  <div class="pca-legend">
+    {groups.map((g) => (
+      <div class="legend-row">
+        <span class="legend-dot" style={`background:${g.color}`}></span>
+        <span class="legend-name">{g.name}</span>
+        <span class="legend-count mono">{g.meta?.count}</span>
+        <span class="legend-meta mono">RM {g.meta?.avgIncome.toLocaleString('en-MY')} · {g.meta?.avgPoverty}% pov.</span>
+      </div>
+    ))}
+  </div>
+
+  {!compact && (
+    <div class="pca-extra">
+      <div class="feature-block">
+        <p class="mono block-label">WHAT DRIVES POVERTY? / RANDOM FOREST</p>
+        <div class="feature-list">
+          {topFeatures.map((f) => (
+            <div class="feature-row">
+              <span class="feature-name">{featureLabels[f.f] ?? f.f}</span>
+              <span class="feature-bar"><i style={`width:${(f.v / maxFeature) * 100}%`}></i></span>
+              <span class="feature-val mono">{(f.v * 100).toFixed(0)}%</span>
+            </div>
+          ))}
+        </div>
+        <p class="feature-note mono">TEST R² {data.ml.r2} · MAE {data.ml.mae}% · CV R² {data.ml.cv}</p>
+      </div>
+      <div class="vuln-block">
+        <p class="mono block-label">WATCHLIST / ACTUAL VS PREDICTED POVERTY</p>
+        <div class="vuln-list">
+          {data.vulnerable.map((v) => (
+            <div class="vuln-row">
+              <span class="vuln-name">{v.n}<em>{v.s}</em></span>
+              <span class="vuln-values mono">{v.pov}% <i>vs</i> {v.pred}%</span>
+            </div>
+          ))}
+        </div>
+        <p class="feature-note mono">POSITIVE RESIDUALS = MORE POVERTY THAN THE MODEL EXPECTS</p>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .pca-panel {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(18px, 2.4vw, 32px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pca-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .pca-eyebrow { color: var(--muted-light); font-size: 9px; display: flex; align-items: center; gap: 8px; }
+  .pca-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .pca-title { font-family: var(--display); font-size: clamp(28px, 2.6vw, 40px); font-weight: 600; line-height: 0.95; margin-top: 8px; text-transform: uppercase; }
+  .pca-stats { display: flex; gap: clamp(14px, 2vw, 28px); border-left: 1px solid var(--line-dark); padding-left: 20px; }
+  .pca-stats div { display: flex; flex-direction: column; gap: 2px; }
+  .pca-stats strong { font-family: var(--display); font-size: clamp(22px, 2vw, 32px); font-weight: 600; line-height: 1; }
+  .pca-stats span { font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-light); }
+  .pca-chart-wrap { position: relative; flex: 1; min-height: 0; }
+  .pca-chart { width: 100%; height: auto; overflow: visible; }
+  .grid line { stroke: rgba(243, 240, 233, 0.08); stroke-width: 1; }
+  .axis-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; fill: var(--muted-light); text-transform: uppercase; }
+  .pt { transition: r 160ms var(--ease), opacity 160ms var(--ease); cursor: crosshair; }
+  .pt:hover { r: 7; }
+  .pca-hint { position: absolute; top: 0; right: 0; color: var(--muted-light); font-size: 8px; }
+  .pca-tooltip {
+    position: absolute;
+    z-index: 3;
+    width: 190px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 11px 12px;
+    pointer-events: none;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.22);
+  }
+  .pca-tooltip[hidden] { display: none; }
+  .tooltip-name { font-family: var(--display); font-size: 22px; font-weight: 700; text-transform: uppercase; line-height: 0.95; }
+  .tooltip-state { color: var(--muted); font-size: 8px; margin-top: 3px; }
+  .tooltip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .tooltip-grid div { display: flex; flex-direction: column; gap: 1px; }
+  .tooltip-grid span { font-family: var(--mono); font-size: 7px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .tooltip-grid strong { font-size: 11px; font-weight: 600; }
+  .tooltip-cluster { margin-top: 8px; font-size: 7.5px; color: var(--accent); }
+  .pca-legend { display: grid; gap: 7px; border-top: 1px solid var(--line-dark); padding-top: 13px; }
+  .legend-row { display: grid; grid-template-columns: 10px 1fr auto auto; align-items: center; gap: 10px; }
+  .legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .legend-name { font-size: 11.5px; color: #ddd8cd; }
+  .legend-count { font-size: 8.5px; color: var(--muted-light); }
+  .legend-meta { font-size: 7.5px; color: var(--muted-light); }
+  .pca-extra { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 40px); border-top: 1px solid var(--line-dark); padding-top: 16px; }
+  .block-label { color: var(--muted-light); font-size: 8px; margin-bottom: 10px; }
+  .feature-list { display: grid; gap: 6px; }
+  .feature-row { display: grid; grid-template-columns: 105px 1fr 36px; align-items: center; gap: 9px; }
+  .feature-name { font-size: 9.5px; color: #ddd8cd; }
+  .feature-bar { height: 4px; background: rgba(243, 240, 233, 0.1); display: block; }
+  .feature-bar i { display: block; height: 100%; background: var(--accent); }
+  .feature-val { font-size: 8px; color: var(--muted-light); text-align: right; }
+  .feature-note { color: var(--muted-light); font-size: 7.5px; margin-top: 10px; }
+  .vuln-list { display: grid; gap: 6px; }
+  .vuln-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid rgba(243, 240, 233, 0.09); padding-bottom: 5px; }
+  .vuln-name { font-size: 10px; color: #ddd8cd; }
+  .vuln-name em { display: block; font-style: normal; font-family: var(--mono); font-size: 7px; color: var(--muted-light); text-transform: uppercase; letter-spacing: 0.06em; }
+  .vuln-values { font-size: 8px; color: var(--muted-light); white-space: nowrap; }
+  .vuln-values i { color: var(--accent); font-style: normal; }
+  .pca-panel--compact .pca-extra { display: none; }
+  .pca-panel--compact .pca-title { font-size: clamp(24px, 2.4vw, 34px); }
+  @media (max-width: 760px) {
+    .pca-extra { grid-template-columns: 1fr; }
+    .pca-stats { border-left: 0; padding-left: 0; }
+    .feature-row { grid-template-columns: 92px 1fr 34px; }
+    .pca-hint { display: none; }
+  }
+</style>
+
+<script>
+  const panel = document.querySelector('[data-profiler]');
+  if (panel) {
+    const wrap = panel.querySelector('.pca-chart-wrap') as HTMLElement;
+    const tip = panel.querySelector('.pca-tooltip') as HTMLElement;
+    const name = panel.querySelector('.tooltip-name') as HTMLElement;
+    const state = panel.querySelector('.tooltip-state') as HTMLElement;
+    const income = panel.querySelector('.tooltip-income') as HTMLElement;
+    const poverty = panel.querySelector('.tooltip-poverty') as HTMLElement;
+    const unemp = panel.querySelector('.tooltip-unemp') as HTMLElement;
+    const cluster = panel.querySelector('.tooltip-cluster') as HTMLElement;
+
+    const fmt = (n: string) => Number(n).toLocaleString('en-MY');
+
+    wrap.querySelectorAll<SVGCircleElement>('.pt').forEach((pt) => {
+      pt.addEventListener('pointerenter', () => {
+        name.textContent = pt.dataset.name || '';
+        state.textContent = `${pt.dataset.state} · ${pt.dataset.cluster}`;
+        income.textContent = `RM ${fmt(pt.dataset.income || '0')}`;
+        poverty.textContent = `${pt.dataset.poverty}%`;
+        unemp.textContent = `${pt.dataset.unemployment}%`;
+        cluster.textContent = pt.dataset.cluster || '';
+        tip.hidden = false;
+      });
+      pt.addEventListener('pointerleave', () => { tip.hidden = true; });
+    });
+
+    wrap.addEventListener('pointermove', (event) => {
+      if (tip.hidden) return;
+      const rect = wrap.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const maxX = rect.width - tip.offsetWidth - 8;
+      const maxY = rect.height - tip.offsetHeight - 8;
+      tip.style.left = `${Math.max(8, Math.min(x + 14, maxX))}px`;
+      tip.style.top = `${Math.max(8, Math.min(y + 14, maxY))}px`;
+    });
+  }
+</script>

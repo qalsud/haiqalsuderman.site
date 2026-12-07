@@ -1,0 +1,381 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import Ticker from '../components/Ticker.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProfilerVisual from '../components/ProfilerVisual.astro';
+import LhdnVisual from '../components/LhdnVisual.astro';
+import RedactedVisual from '../components/RedactedVisual.astro';
+import BookingVisual from '../components/BookingVisual.astro';
+---
+
+<Base description="Haiqal Suderman is a software developer and data analyst in Johor, Malaysia. He builds systems for messy, real-world data — shipped for government, university, and business clients. Open to data, ML, and software positions.">
+  <section class="hero">
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <div class="hero-meta mono">
+          <span><span class="status-dot"></span> JOHOR, MALAYSIA</span>
+          <span>PORTFOLIO / 2026</span>
+        </div>
+
+        <h1 class="display hero-title">
+          <span>I build systems</span>
+          <span>for <em class="serif-i">messy</em>,</span>
+          <span>real-world data.</span>
+        </h1>
+
+        <p class="lede hero-lede">
+          Software developer and data analyst. I've shipped flood-response
+          software for a district government office, a research platform for a
+          university, and payment systems for small businesses. Open to data,
+          ML, and software positions.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn--solid" href="/work/">See the work <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="/for-employers/">For employers <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>06</strong>
+            <span class="mono">Case studies</span>
+          </div>
+          <div class="hero-stat">
+            <strong>03</strong>
+            <span class="mono">Client sectors</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3.97</strong>
+            <span class="mono">CGPA / 4.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-portrait">
+        <figure class="portrait-frame" data-reveal>
+          <img src="/images/haiqal.webp" alt="Portrait of Haiqal Suderman" width="800" height="800" fetchpriority="high" />
+          <figcaption class="mono">HAIQAL SUDERMAN / 2026</figcaption>
+        </figure>
+        <div class="portrait-card">
+          <span class="mono">NOW</span>
+          <p>Open to data, ML &amp; software positions.</p>
+          <span class="mono muted">Also taking selected freelance builds.</span>
+        </div>
+        <span class="portrait-side mono">PORTRAIT / 001</span>
+      </div>
+    </div>
+
+    <div class="hero-foot wrap">
+      <p class="mono">DATA / ML FIRST · FULL-STACK ALWAYS</p>
+      <a class="mono hero-scroll" href="#work">Scroll to explore <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <Ticker />
+
+  <section class="section work-section" id="work">
+    <div class="wrap">
+      <SectionLabel index="01" label="Selected work" href="/work/" linkLabel="All projects" />
+
+      <div class="featured">
+        <ProjectCard
+          href="/work/adis-pontian/"
+          index="01"
+          title="Flood response, without the paper."
+          client="Pejabat Daerah Pontian / MPC"
+          year="2026"
+          blurb="A disaster-response platform for a district office: victim registration, shelter occupancy, aid distribution, audit trails, and AI-assisted data cleanup."
+          tags={['Laravel', 'MySQL', 'RBAC', 'AI']}
+          image="/images/adis-dashboard.webp"
+          imageAlt="ADIS flood response dashboard showing live shelter, victim, and capacity statistics"
+          variant="wide"
+        />
+      </div>
+
+      <div class="work-grid">
+        <ProjectCard
+          href="/work/district-profiler/"
+          index="02"
+          title="162 districts, three economic realities."
+          client="Personal data science"
+          year="2026"
+          blurb="A dashboard that clusters Malaysian districts from live OpenDOSM data, then predicts poverty with a Random Forest and a reproducible ML pipeline."
+          tags={['Python', 'scikit-learn', 'PCA', 'Streamlit']}
+        >
+          <ProfilerVisual slot="visual" compact />
+        </ProjectCard>
+
+        <ProjectCard
+          href="/work/ppak-connect/"
+          index="03"
+          title="One login for the whole kindergarten."
+          client="PPAK UTHM"
+          year="2026"
+          blurb="A bilingual management platform for two early-childhood centres — admin, teachers, and parents, with fees, receipts, attendance, and a 36-test CI pipeline."
+          tags={['Laravel', 'React', 'Stripe', 'Pest']}
+          image="/images/ppak-admin.webp"
+          imageAlt="PPAK UTHM Connect admin dashboard with student, teacher, parent, and income statistics"
+        />
+      </div>
+
+      <div class="work-wide">
+        <ProjectCard
+          href="/work/lhdn-reconciliation/"
+          index="04"
+          title="Every invoice, accounted for."
+          client="Personal data engineering"
+          year="2026"
+          blurb="A two-pass reconciliation engine that matches a general ledger against LHDN e-invoices, scores anomalies, and writes a multi-tab audit workbook."
+          tags={['Python', 'pandas', 'IsolationForest', 'OpenAI']}
+          variant="wide"
+          dark
+        >
+          <LhdnVisual slot="visual" compact />
+        </ProjectCard>
+      </div>
+
+      <div class="work-grid">
+        <ProjectCard
+          href="/work/research-platform/"
+          index="05"
+          title="Research performance, without leaking data."
+          client="Universiti Sains Malaysia"
+          year="2026"
+          blurb="A multi-role assessment platform where authorization is the architecture: policy-scoped queries, role-adaptive navigation, and a PostgreSQL data model."
+          tags={['Laravel', 'PostgreSQL', 'RBAC', 'NDA']}
+        >
+          <RedactedVisual slot="visual" compact />
+        </ProjectCard>
+
+        <ProjectCard
+          href="/work/mainsini/"
+          index="06"
+          title="Book a court. Pay in FPX. Get a pass."
+          client="MainSini.my"
+          year="2026"
+          blurb="A booking platform for four sports with real-time slot holds, ToyyibPay FPX, QR passes, owner dashboards, and peak pricing."
+          tags={['Laravel API', 'Vue 3', 'FPX', 'PWA']}
+        >
+          <BookingVisual slot="visual" compact />
+        </ProjectCard>
+      </div>
+
+      <div class="more-work">
+        <p class="mono more-label">ALSO SHIPPED</p>
+        <div class="more-grid">
+          <a href="/work/#more" class="more-item">
+            <span class="mono">HallFinder.my</span>
+            <p>Event hall marketplace · 8% commission · FPX split payments · Leaflet maps</p>
+            <span class="mono muted">MARKETPLACE / 2026</span>
+          </a>
+          <a href="/work/#more" class="more-item">
+            <span class="mono">BengkelERP</span>
+            <p>Workshop ERP · automatic stock deduction · low-stock alerts · mechanic payroll</p>
+            <span class="mono muted">ERP / 2026</span>
+          </a>
+          <a href="/work/#more" class="more-item">
+            <span class="mono">TakCurry</span>
+            <p>Flutter social event app · Firebase · Google Maps · 3-day MVP</p>
+            <span class="mono muted">MOBILE / 2026</span>
+          </a>
+          <a href="/work/#more" class="more-item">
+            <span class="mono">Emrest</span>
+            <p>Training &amp; consultancy site rebuild using the organisation's catalogue · Laravel · Filament</p>
+            <span class="mono muted">SITE REBUILD / 2026</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="doors">
+    <a class="door door--business" href="/for-business/">
+      <div class="door-top mono"><span>02 / FOR BUSINESSES</span><span>↗</span></div>
+      <h2 class="display door-title">You don't need an agency. You need the person who builds it.</h2>
+      <p class="door-copy">Bookings, payments, stock, payroll, dashboards. I scope the work, build it, and hand over code you own — with no account managers in between.</p>
+      <ul class="door-list">
+        <li><span class="mono">01</span> Bookings &amp; payments</li>
+        <li><span class="mono">02</span> Stock, jobs &amp; payroll</li>
+        <li><span class="mono">03</span> Data &amp; reporting</li>
+        <li><span class="mono">04</span> Custom internal systems</li>
+      </ul>
+      <span class="door-cta mono">Start a project <span aria-hidden="true">↗</span></span>
+    </a>
+
+    <a class="door door--employers" href="/for-employers/">
+      <div class="door-top mono"><span>03 / FOR EMPLOYERS</span><span>↗</span></div>
+      <h2 class="display door-title">Data/ML first. Shipping always.</h2>
+      <p class="door-copy">Final-year IT at UTHM (CGPA 3.97), CompTIA Data+ certified, and already trusted with client systems. Looking for a team where the work reaches real users.</p>
+      <ul class="door-list">
+        <li><span class="mono">01</span> Data science &amp; ML</li>
+        <li><span class="mono">02</span> Full-stack engineering</li>
+        <li><span class="mono">03</span> Client-facing delivery</li>
+        <li><span class="mono">04</span> Documentation &amp; handover</li>
+      </ul>
+      <span class="door-cta mono">See my profile <span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
+
+  <section class="section about-teaser">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <p class="eyebrow">04 / ABOUT</p>
+        <h2 class="display about-title">I started by fixing computers. Now I build the systems around them.</h2>
+        <div class="about-body">
+          <p>I'm Haiqal — a developer and data analyst from Johor. My first proper job was repairing school lab machines in Tawau; somewhere between imaging PCs and untangling network cables, I got more interested in the software than the hardware.</p>
+          <p>Since then I've shipped production systems for a district government office, a university early-childhood centre, and a university research platform. I like problems that start in a spreadsheet and end in something people rely on.</p>
+        </div>
+        <a class="btn" href="/about/">More about me <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+
+      <aside class="about-aside">
+        <div class="credential">
+          <span class="mono">EDUCATION</span>
+          <p>B. IT (Hons), UTHM</p>
+          <span class="mono muted">CGPA 3.97 / 4.00 · Dean's List ×4</span>
+        </div>
+        <div class="credential">
+          <span class="mono">CERTIFICATION</span>
+          <p>CompTIA Data+</p>
+          <span class="mono muted">Data literacy, analysis &amp; visualization</span>
+        </div>
+        <div class="credential">
+          <span class="mono">RECOGNITION</span>
+          <p>Vice Chancellor Award</p>
+          <span class="mono muted">First Class Diploma · Sabah State Scholar</span>
+        </div>
+        <div class="credential">
+          <span class="mono">PUBLICATION</span>
+          <p>AutoPot (MARI, 2025)</p>
+          <span class="mono muted">IoT urban gardening · 2nd of 4 authors</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="contact-teaser dark">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">05 / CONTACT</p>
+        <h2 class="display contact-title">Let's build<br />something useful.</h2>
+      </div>
+      <div class="contact-side">
+        <p class="contact-copy">For a project, tell me what's slow, manual, or leaking money. For a role, tell me what the team is building. I reply within a day.</p>
+        <div class="contact-actions">
+          <a class="btn btn--accent" href="mailto:haiqalsuderman1810@gmail.com?subject=Hello%20Haiqal">Email me <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--light" href="https://wa.me/60162733055" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="mono contact-meta">JOHOR, MALAYSIA · GMT+8 · OPEN TO POSITIONS</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* hero */
+  .hero { padding-top: clamp(36px, 5vw, 64px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.58fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+  .hero-meta { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .hero-meta span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-title { font-size: clamp(56px, 8.4vw, 128px); font-weight: 700; line-height: 0.83; margin-top: clamp(22px, 3vw, 38px); }
+  .hero-title span { display: block; }
+  @media (min-width: 901px) { .hero-title span { white-space: nowrap; } }
+  .hero-title em { font-family: var(--serif); font-style: italic; text-transform: lowercase; letter-spacing: -0.035em; font-size: 0.94em; color: var(--accent); line-height: 0.8; }
+  .hero-lede { max-width: 48ch; margin-top: clamp(20px, 2.4vw, 30px); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 34px); }
+  .hero-stats { display: flex; gap: clamp(24px, 4vw, 56px); margin-top: clamp(34px, 4vw, 54px); padding-top: 18px; border-top: 1px solid var(--line); }
+  .hero-stat { display: flex; flex-direction: column; gap: 3px; }
+  .hero-stat strong { font-family: var(--display); font-size: clamp(32px, 3.4vw, 50px); font-weight: 600; line-height: 0.9; }
+  .hero-stat span { color: var(--muted); font-size: 8.5px; }
+
+  .hero-portrait { position: relative; padding-top: clamp(10px, 3vw, 38px); }
+  .portrait-frame { position: relative; border: 1px solid var(--ink); background: var(--paper-deep); margin: 0; }
+  .portrait-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; filter: grayscale(1) contrast(1.04); mix-blend-mode: multiply; }
+  .portrait-frame figcaption { position: absolute; left: 10px; bottom: 9px; background: var(--paper); border: 1px solid var(--line); padding: 4px 7px; font-size: 8px; color: var(--muted); }
+  .portrait-card { position: relative; margin: -26px 14px 0; background: var(--ink); color: var(--paper); padding: 16px; border: 1px solid var(--ink); }
+  .portrait-card .mono { color: var(--accent); font-size: 8px; }
+  .portrait-card p { font-size: 14px; line-height: 1.4; margin-top: 7px; }
+  .portrait-card .muted { display: block; margin-top: 9px; font-size: 8px; }
+  .portrait-side { position: absolute; right: -1px; top: 34%; writing-mode: vertical-rl; transform: translateX(100%); color: var(--muted); font-size: 8px; letter-spacing: 0.18em; display: none; }
+  .hero-foot { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); margin-top: clamp(34px, 4vw, 56px); padding-block: 13px; color: var(--muted); font-size: 9px; }
+  .hero-scroll { color: var(--ink); }
+  .hero-scroll:hover { color: var(--accent); }
+
+  /* work */
+  .work-section { padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 80px; }
+  .featured { margin-bottom: 14px; }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .work-wide { margin-block: 14px; }
+  .more-work { margin-top: clamp(42px, 5vw, 64px); border-top: 1px solid var(--line); padding-top: 18px; }
+  .more-label { color: var(--muted); font-size: 9px; margin-bottom: 16px; }
+  .more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .more-item { background: var(--paper); padding: 16px; display: flex; flex-direction: column; gap: 9px; min-height: 160px; transition: background 220ms var(--ease); }
+  .more-item:hover { background: var(--paper-deep); }
+  .more-item .mono:first-child { color: var(--ink); font-size: 10px; }
+  .more-item p { font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .more-item .muted { margin-top: auto; font-size: 7.5px; }
+
+  /* doors */
+  .doors { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .door { padding: clamp(28px, 4vw, 60px); display: flex; flex-direction: column; gap: 18px; min-height: 520px; transition: background 260ms var(--ease); }
+  .door--business { background: var(--ink); color: var(--paper); }
+  .door--business:hover { background: #171614; }
+  .door--employers { background: var(--paper-deep); color: var(--ink); border-left: 1px solid var(--ink); }
+  .door--employers:hover { background: #e2dbcd; }
+  .door-top { display: flex; justify-content: space-between; gap: 16px; font-size: 9px; opacity: 0.7; }
+  .door-title { font-size: clamp(34px, 4.6vw, 66px); font-weight: 600; line-height: 0.92; max-width: 13ch; margin-top: 8px; }
+  .door-copy { font-size: 14px; line-height: 1.6; max-width: 44ch; opacity: 0.78; }
+  .door-list { margin-top: auto; border-top: 1px solid currentColor; }
+  .door-list li { display: flex; align-items: baseline; gap: 14px; padding-block: 9px; border-bottom: 1px solid currentColor; font-size: 13px; }
+  .door-list .mono { font-size: 8px; opacity: 0.6; }
+  .door-cta { display: inline-flex; align-items: center; gap: 10px; padding-top: 6px; font-size: 10px; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.45fr 0.55fr; gap: clamp(32px, 6vw, 100px); align-items: start; }
+  .about-title { font-size: clamp(38px, 5vw, 72px); font-weight: 600; line-height: 0.92; margin-top: 14px; max-width: 18ch; }
+  .about-body { display: grid; gap: 14px; max-width: 62ch; margin-top: 24px; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+  .about-copy .btn { margin-top: 26px; }
+  .about-aside { border-top: 1px solid var(--line-strong); }
+  .credential { padding-block: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+  .credential .mono { font-size: 8px; color: var(--accent); }
+  .credential p { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1; text-transform: uppercase; }
+  .credential .muted { font-size: 8px; color: var(--muted); }
+
+  /* contact */
+  .contact-teaser { padding-block: clamp(60px, 8vw, 120px); }
+  .contact-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .contact-title { font-size: clamp(54px, 8vw, 118px); font-weight: 600; line-height: 0.84; margin-top: 14px; }
+  .contact-side { display: flex; flex-direction: column; gap: 22px; }
+  .contact-copy { font-size: 15px; line-height: 1.65; color: #d9d4c8; max-width: 38ch; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  .contact-meta { color: var(--muted-light); font-size: 8px; }
+
+  @media (max-width: 1100px) {
+    .hero-grid { grid-template-columns: 1.3fr 0.7fr; }
+    .hero-title { font-size: clamp(60px, 9.6vw, 120px); }
+    .more-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-portrait { max-width: 430px; padding-top: 8px; }
+    .portrait-card { margin-right: 0; margin-left: 0; }
+    .work-grid { grid-template-columns: 1fr; }
+    .doors { grid-template-columns: 1fr; }
+    .door { min-height: 0; }
+    .door--employers { border-left: 0; border-top: 1px solid var(--ink); }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; align-items: start; }
+  }
+  @media (max-width: 600px) {
+    .hero-title { font-size: clamp(52px, 15vw, 76px); }
+    .hero-meta { font-size: 8px; }
+    .hero-stats { gap: 22px; }
+    .hero-foot { flex-direction: column; gap: 8px; }
+    .hero-portrait { max-width: 100%; }
+    .more-grid { grid-template-columns: 1fr; }
+    .door { padding: 28px 20px; }
+    .door-title { font-size: clamp(36px, 11vw, 52px); }
+    .contact-title { font-size: clamp(48px, 14vw, 76px); }
+  }
+</style>

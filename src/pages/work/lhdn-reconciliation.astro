@@ -1,0 +1,75 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import LhdnVisual from '../../components/LhdnVisual.astro';
+---
+
+<CaseLayout
+  index="03"
+  title="Every invoice, accounted for."
+  subtitle="A two-pass reconciliation engine that matches a general ledger against LHDN e-invoices, scores anomalies, and writes a multi-tab audit workbook."
+  description="LHDN MyInvois vs General Ledger reconciliation engine: exact and fuzzy matching, IsolationForest anomaly scoring, LLM-assisted audit narratives, a multi-tab Excel workbook, and 109 automated tests."
+  client="Personal data engineering"
+  year="2026"
+  role="Data engineering, ML & product"
+  stack={['Python', 'pandas', 'IsolationForest', 'OpenAI', 'OpenPyXL']}
+  nextHref="/work/ppak-connect/"
+  nextLabel="One login for the whole kindergarten."
+  nextIndex="04"
+>
+  <LhdnVisual slot="hero" />
+
+  <section id="problem">
+    <p class="eyebrow">01 / PROBLEM</p>
+    <h2>Reconciliation is a needle problem in a haystack of formats.</h2>
+    <p>A finance team's general ledger says an invoice was issued. LHDN's MyInvois system says an e-invoice was submitted. Between those two records sit CSV exports, JSON payloads, UBL documents, and PDF invoices — with different column names, date formats, tax calculations, and reference conventions.</p>
+    <p>Doing this by hand is slow and fragile. A missing e-invoice, an SST rate mismatch, or a slightly different reference can hide for weeks. The goal was a deterministic first pass, a disciplined fuzzy second pass, and an audit trail that a human can review.</p>
+  </section>
+
+  <section id="build">
+    <p class="eyebrow">02 / BUILD</p>
+    <h2>Two passes, explicit tolerances, no silent guesses.</h2>
+    <ul class="case-list">
+      <li><strong>Pass 1 — exact.</strong> Match on tax identification number and invoice reference, then compare totals and SST within a configurable tolerance.</li>
+      <li><strong>Pass 2 — fuzzy.</strong> Allow a two-day date window and a five-sen amount tolerance. A different reference with matching values becomes a missing UUID; an SST difference becomes a rate mismatch.</li>
+      <li><strong>Ingestion beyond CSV.</strong> Parsers for JSON, UBL, and PDF; MiniLM semantic header mapping for unfamiliar GL exports; GPT-4o vision parsing for vendor PDFs.</li>
+      <li><strong>Anomaly scoring.</strong> IsolationForest scores every transaction, so the review queue can prioritise the rows that look least like their peers.</li>
+      <li><strong>Audit output.</strong> A multi-tab Excel workbook with the GL row, the e-invoice, variances, anomaly scores, and an LLM-written narrative with a rule-based fallback.</li>
+    </ul>
+    <div class="metric-grid">
+      <div class="metric"><strong>44</strong><span>Clean matches</span></div>
+      <div class="metric"><strong>17</strong><span>Exceptions surfaced</span></div>
+      <div class="metric"><strong>109</strong><span>Automated tests</span></div>
+    </div>
+  </section>
+
+  <section id="hard">
+    <p class="eyebrow">03 / HARD PART</p>
+    <h2>The difficult part is not matching. It is knowing when not to.</h2>
+    <div class="case-callout">
+      <span class="mono">THE HARD PART</span>
+      <p>A fuzzy matcher that is too eager creates false confidence; one that is too strict buries the reviewer in noise. The engine keeps the tolerances explicit (date ±2 days, amount ±RM0.05, SST ±RM0.05), records which pass produced the match, and never merges a row just because it is close. Every exception keeps both sides of the comparison.</p>
+    </div>
+    <p>The PDF path adds a second kind of uncertainty. A vision model can read an invoice, but it can also hallucinate a field. The pipeline treats the extracted JSON as a candidate, validates it against the same parser contract, and falls back to a deterministic template when no LLM key is configured. The audit output is useful even when the AI layer is unavailable.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="eyebrow">04 / EVIDENCE</p>
+    <h2>A real sample run, not a mock-up.</h2>
+    <p>On the repository's realistic fixture — 60 general-ledger rows against 53 e-invoices — the engine matched 44 rows cleanly and surfaced 17 exceptions: 8 unsubmitted sales, 5 SST-rate mismatches, and 4 missing UUIDs. The matched rows carry RM 17,229.32 in value; the unsubmitted rows represent RM 5,696.85 that needs follow-up.</p>
+    <div class="metric-grid">
+      <div class="metric"><strong>RM 17,229</strong><span>Matched value</span></div>
+      <div class="metric"><strong>RM 5,697</strong><span>Unsubmitted value</span></div>
+      <div class="metric"><strong>RM 39.83</strong><span>SST variance</span></div>
+    </div>
+    <p>The engine is covered by 109 automated tests and a GitHub Actions CI pipeline. The CLI, Streamlit review UI, FastAPI service, and Excel exporter all sit on the same tested core.</p>
+    <div class="case-media-grid">
+      <a class="btn" href="https://github.com/qalsud/LHDN_Reconciler_app" target="_blank" rel="noopener">Source &amp; tests <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section id="next">
+    <p class="eyebrow">05 / WHAT'S NEXT</p>
+    <h2>Close the loop with MyInvois.</h2>
+    <p>The next iteration is a scheduled MyInvois pull with incremental sync, a reviewer inbox that remembers decisions, and tenant-level roles for a small finance team. The core matching rules stay deterministic; the AI stays on the edges, where it helps a human without deciding for them.</p>
+  </section>
+</CaseLayout>

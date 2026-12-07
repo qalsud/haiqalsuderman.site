@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>OG image</title>
+    <style>
+      @page { size: 1200px 630px; margin: 0; }
+      html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: var(--paper); }
+      .og { width: 1200px; height: 630px; padding: 34px 42px 30px; display: flex; flex-direction: column; border: 1px solid var(--ink); box-sizing: border-box; position: relative; }
+      .og-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+      .og-top .mono { font-size: 10px; color: var(--muted); }
+      .og-top strong { font-family: var(--display); font-size: 22px; letter-spacing: 0.08em; }
+      .og-main { flex: 1; display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 42px; align-items: stretch; padding-top: 22px; }
+      .og-copy { display: flex; flex-direction: column; justify-content: center; }
+      .og-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+      .og-title { font-family: var(--display); font-size: 96px; font-weight: 700; line-height: 0.82; text-transform: uppercase; letter-spacing: -0.012em; }
+      .og-title span { display: block; white-space: nowrap; }
+      .og-title em { font-family: var(--serif); font-style: italic; text-transform: lowercase; color: var(--accent); font-size: 0.95em; letter-spacing: -0.03em; }
+      .og-sub { font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 58ch; margin-top: 20px; }
+      .og-portrait { border: 1px solid var(--ink); overflow: hidden; position: relative; }
+      .og-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(1) contrast(1.04); mix-blend-mode: multiply; }
+      .og-foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; }
+      .og-foot .mono { font-size: 9px; color: var(--muted); }
+      .og-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 7px; }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <div class="og-top">
+        <strong>HAIQAL SUDERMAN</strong>
+        <span class="mono">PORTFOLIO / 2026</span>
+      </div>
+      <div class="og-main">
+        <div class="og-copy">
+          <p class="og-kicker"><span class="og-dot"></span> DATA / ML · SOFTWARE · CLIENT WORK</p>
+          <h1 class="og-title">
+            <span>I build systems</span>
+            <span>for <em>messy</em>,</span>
+            <span>real-world data.</span>
+          </h1>
+          <p class="og-sub">Shipped for a district government office, a university, and small businesses. Open to data, ML, and software positions.</p>
+        </div>
+        <div class="og-portrait">
+          <img src="/images/haiqal.webp" alt="" />
+        </div>
+      </div>
+      <div class="og-foot">
+        <span class="mono">JOHOR, MALAYSIA · GMT+8</span>
+        <span class="mono">HAIQALSUDERMAN.SITE</span>
+      </div>
+    </div>
+  </body>
+</html>

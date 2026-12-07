@@ -1,0 +1,71 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import BookingVisual from '../../components/BookingVisual.astro';
+---
+
+<CaseLayout
+  index="06"
+  title="Book a court. Pay in FPX. Get a pass."
+  subtitle="A booking platform for futsal, badminton, pickleball, and football — real-time slot holds, FPX payments, QR passes, and owner dashboards."
+  description="MainSini.my: a Laravel REST API and Vue 3 SPA for sports court bookings in Sabah and Johor. Real-time slot holds, ToyyibPay FPX, QR passes, owner and counter dashboards, peak pricing, and a PWA."
+  client="MainSini.my"
+  year="2026"
+  role="Product design & full-stack"
+  stack={['Laravel API', 'Vue 3', 'ToyyibPay FPX', 'Tailwind', 'PWA']}
+  nextHref="/work/adis-pontian/"
+  nextLabel="Flood response, without the paper."
+  nextIndex="01"
+>
+  <BookingVisual slot="hero" />
+
+  <section id="problem">
+    <p class="eyebrow">01 / PROBLEM</p>
+    <h2>A court booking is a concurrency problem with a WhatsApp habit.</h2>
+    <p>Small court owners run their schedule on WhatsApp, a paper book, and a payment screenshot. A customer asks for 8pm, the owner checks the book, someone else is already holding the slot, and the payment confirmation arrives after the fact. Peak hours are priced differently, regulars want recurring bookings, and walk-ins still need a receipt.</p>
+    <p>The platform had to handle the real edge cases: holds that expire, payments that arrive late, court swaps, extensions, and an owner who needs to see the whole night at a glance.</p>
+  </section>
+
+  <section id="build">
+    <p class="eyebrow">02 / BUILD</p>
+    <h2>One API, three dashboards, one pass.</h2>
+    <ul class="case-list">
+      <li><strong>Laravel REST API + Vue 3 SPA.</strong> A clean API boundary for the customer app, owner dashboard, and superadmin portal.</li>
+      <li><strong>Real-time slot holds.</strong> A slot is held while the customer pays, then released or confirmed — so two people cannot book the same court during the payment window.</li>
+      <li><strong>FPX payments.</strong> ToyyibPay FPX for local bank payments, with server-side confirmation and printable PDF receipts.</li>
+      <li><strong>QR digital passes.</strong> A scannable pass for the venue, plus an installable PWA that works offline on the phone.</li>
+      <li><strong>Owner and counter tools.</strong> Live availability, cash walk-ins, extensions, court swaps, recurring weekly bookings, peak pricing, and revenue analytics.</li>
+    </ul>
+    <div class="metric-grid">
+      <div class="metric"><strong>04</strong><span>Sports</span></div>
+      <div class="metric"><strong>02</strong><span>States</span></div>
+      <div class="metric"><strong>03</strong><span>Dashboards</span></div>
+    </div>
+  </section>
+
+  <section id="hard">
+    <p class="eyebrow">03 / HARD PART</p>
+    <h2>The owner's edge cases are the product.</h2>
+    <div class="case-callout">
+      <span class="mono">THE HARD PART</span>
+      <p>The happy path is easy: pick a slot, pay, get a pass. The real product is the 9:40pm phone call: “Can I extend by 30 minutes?”, “The court is flooded, move them to court 2”, “This regular pays cash every Tuesday.” The dashboard has to support those moves without corrupting the schedule or the revenue record.</p>
+    </div>
+    <p>On the technical side, the hold is the concurrency boundary: a slot cannot be confirmed twice, but an abandoned checkout must release it. The payment state and the booking state are separate, so a late FPX callback does not create a ghost booking — it reconciles against the hold.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="eyebrow">04 / EVIDENCE</p>
+    <h2>Built for the counter, not the pitch deck.</h2>
+    <p>The product covers four sports across Sabah and Johor, with a customer PWA, an owner/counter dashboard, and a superadmin portal. The interface is in Bahasa Malaysia, with sports names kept in English because that is how players search for them.</p>
+    <p>Peak pricing is per court, per day, and per time range; recurring bookings are weekly; receipts are printable; the pass is a QR code. These are not features from a generic booking template — they came from watching how a small venue actually operates.</p>
+    <div class="case-quote">
+      “The 9:40pm phone call is the product. Everything else is a form.”
+      <cite>Working note / MainSini.my</cite>
+    </div>
+  </section>
+
+  <section id="next">
+    <p class="eyebrow">05 / WHAT'S NEXT</p>
+    <h2>From bookings to a venue operating system.</h2>
+    <p>The next iteration is waitlist automation for peak hours, split payments for coaches who rent court time, and a simple maintenance calendar so a flooded court becomes a rescheduled booking instead of a phone call.</p>
+  </section>
+</CaseLayout>

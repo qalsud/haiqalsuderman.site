@@ -1,0 +1,140 @@
+---
+import data from '../data/lhdn-data.json';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const buckets = [
+  { key: 'matched', label: 'Matched', count: data.matched, amount: data.amount_matched, color: '#93a57f' },
+  { key: 'unsubmitted', label: 'Unsubmitted', count: data.unsubmitted, amount: data.amount_unsubmitted, color: '#e5481b' },
+  { key: 'mismatch', label: 'SST mismatch', count: data.mismatch, amount: Math.abs(data.amount_mismatch_variance), color: '#e2b341' },
+  { key: 'missing_uuid', label: 'Missing UUID', count: data.missing_uuid, amount: data.amount_missing_uuid, color: '#c9506b' },
+];
+const total = buckets.reduce((sum, b) => sum + b.count, 0);
+const rows = compact ? data.rows.filter((_, i) => i % 3 === 0) : data.rows;
+const stageLabel = (stage: string) => stage === 'Pass1_Exact' ? 'EXACT' : stage === 'Pass2_Fuzzy' ? 'FUZZY' : '—';
+const bucketLabel: Record<string, string> = {
+  Matched: 'MATCHED',
+  Unsubmitted_Sales: 'UNSUBMITTED',
+  SST_Rate_Mismatch: 'SST MISMATCH',
+  Missing_UUID: 'NO UUID',
+};
+const bucketColor: Record<string, string> = {
+  Matched: '#93a57f',
+  Unsubmitted_Sales: '#e5481b',
+  SST_Rate_Mismatch: '#e2b341',
+  Missing_UUID: '#c9506b',
+};
+const money = (n: number) => `RM ${n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+---
+
+<div class:list={['ledger', { 'ledger--compact': compact }]}>
+  <div class="ledger-head">
+    <div>
+      <p class="mono ledger-eyebrow"><span class="dot"></span> RECONCILIATION RUN / REALISTIC SAMPLE</p>
+      <p class="ledger-title">Every invoice, <span class="serif-i">accounted for.</span></p>
+    </div>
+    <div class="ledger-run mono">
+      <span>GL {data.gl_total}</span>
+      <span>×</span>
+      <span>E-INVOICES {data.lhdn_total}</span>
+    </div>
+  </div>
+
+  <div class="ledger-score">
+    {buckets.map((b) => (
+      <div class="score-cell">
+        <span class="score-label mono" style={`color:${b.color}`}>{b.label}</span>
+        <strong>{b.count}</strong>
+        <span class="score-amount mono">{money(b.amount)}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="ledger-bar" aria-hidden="true">
+    {buckets.map((b) => (
+      <span style={`width:${(b.count / total) * 100}%;background:${b.color}`}></span>
+    ))}
+  </div>
+
+  <div class="ledger-table">
+    <div class="table-head mono">
+      <span>GL REF</span>
+      <span>DOCUMENT</span>
+      <span>AMOUNT</span>
+      <span>STATUS</span>
+    </div>
+    {rows.map((r) => (
+      <div class="table-row">
+        <span class="ref mono">{r.ref}</span>
+        <span class="doc mono">{r.bucket === 'Matched' ? r.lhdn_ref : r.bucket === 'Unsubmitted_Sales' ? 'NO E-INVOICE' : r.lhdn_ref}</span>
+        <span class="amount mono">{money(r.total)}</span>
+        <span class="status mono" style={`color:${bucketColor[r.bucket]}`}>
+          <i style={`background:${bucketColor[r.bucket]}`}></i>{bucketLabel[r.bucket]}
+          {r.variance ? <em>{r.variance > 0 ? '+' : ''}{r.variance.toFixed(2)}</em> : null}
+        </span>
+      </div>
+    ))}
+  </div>
+
+  <div class="ledger-foot">
+    <span class="mono">2-PASS MATCHER / TIN + REFERENCE · DATE ±2D · AMOUNT ±RM0.05</span>
+    <span class="mono">ANOMALY MAX 100 / 100</span>
+  </div>
+
+  {!compact && (
+    <div class="ledger-notes">
+      <p><strong>Pass 1</strong> matches the tax identification number and invoice reference exactly, then compares SST and totals. <strong>Pass 2</strong> allows a two-day date window and a five-sen amount tolerance before flagging a different reference as a missing UUID.</p>
+      <p>Every exception is written to a multi-tab audit workbook with the GL row, the e-invoice, the variance, and an anomaly score. The sample above is a real run on the repository fixture: {data.matched} of {data.gl_total} ledger rows matched cleanly.</p>
+    </div>
+  )}
+</div>
+
+<style>
+  .ledger {
+    background: #0d0d0c;
+    color: var(--paper);
+    padding: clamp(18px, 2.4vw, 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+  }
+  .ledger-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+  .ledger-eyebrow { font-size: 8.5px; color: var(--muted-light); display: flex; align-items: center; gap: 8px; }
+  .ledger-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .ledger-title { font-family: var(--display); font-size: clamp(28px, 2.8vw, 42px); font-weight: 600; line-height: 0.94; text-transform: uppercase; margin-top: 8px; }
+  .ledger-run { display: flex; gap: 8px; color: var(--muted-light); font-size: 8.5px; border: 1px solid var(--line-dark); padding: 8px 10px; }
+  .ledger-score { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+  .score-cell { padding: 12px 12px 13px 0; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line-dark); }
+  .score-cell:last-child { border-right: 0; }
+  .score-label { font-size: 7.5px; }
+  .score-cell strong { font-family: var(--display); font-size: clamp(28px, 2.5vw, 40px); font-weight: 600; line-height: 0.95; }
+  .score-amount { font-size: 8px; color: var(--muted-light); }
+  .ledger-bar { display: flex; height: 5px; gap: 2px; }
+  .ledger-bar span { display: block; }
+  .ledger-table { display: grid; }
+  .table-head, .table-row { display: grid; grid-template-columns: 0.8fr 1.2fr 0.9fr 1.1fr; gap: 10px; align-items: center; }
+  .table-head { color: var(--muted-light); font-size: 7px; padding-bottom: 7px; border-bottom: 1px solid var(--line-dark); }
+  .table-row { padding-block: 8px; border-bottom: 1px solid rgba(243, 240, 233, 0.08); font-size: 8px; }
+  .ref { color: var(--paper); }
+  .doc { color: var(--muted-light); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .amount { color: #ddd8cd; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 7.5px; }
+  .status i { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+  .status em { font-style: normal; color: var(--muted-light); margin-left: 3px; }
+  .ledger-foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; color: var(--muted-light); font-size: 7px; border-top: 1px solid var(--line-dark); padding-top: 10px; }
+  .ledger-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--line-dark); padding-top: 14px; color: var(--muted-light); font-size: 11px; line-height: 1.6; }
+  .ledger-notes strong { color: var(--paper); font-weight: 500; }
+  .ledger--compact .ledger-notes { display: none; }
+  @media (max-width: 760px) {
+    .ledger-score { grid-template-columns: 1fr 1fr; }
+    .score-cell:nth-child(2) { border-right: 0; }
+    .score-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line-dark); }
+    .table-head, .table-row { grid-template-columns: 0.8fr 1fr 0.8fr; }
+    .table-head span:nth-child(2), .table-row .doc { display: none; }
+    .ledger-notes { grid-template-columns: 1fr; }
+  }
+</style>

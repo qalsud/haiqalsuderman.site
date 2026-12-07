@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" noindex>
+  <section class="notfound wrap">
+    <p class="mono">ERROR / 404</p>
+    <h1 class="display">This page took a wrong turn.</h1>
+    <p class="lede">The link may be old, or the page may have moved. Try the work index, or head back home.</p>
+    <div class="notfound-actions">
+      <a class="btn btn--solid" href="/">Back home <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn" href="/work/">See the work <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notfound { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding-block: 80px; }
+  .notfound .mono { color: var(--accent); }
+  .notfound h1 { font-size: clamp(56px, 9vw, 138px); font-weight: 700; line-height: 0.84; max-width: 12ch; }
+  .notfound .lede { max-width: 46ch; }
+  .notfound-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 8px; }
+</style>
