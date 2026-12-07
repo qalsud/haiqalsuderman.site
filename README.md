@@ -42,14 +42,10 @@ The district profiler visual is built from a real run on OpenDOSM 2024 data (162
 
 Pushes to `main` deploy through `.github/workflows/deploy.yml`. The custom domain is declared in `public/CNAME`.
 
-DNS for `haiqalsuderman.site` should point at GitHub Pages:
+DNS for `portfolio.haiqalsuderman.site` should point at GitHub Pages:
 
 ```
-A     @     185.199.108.153
-A     @     185.199.109.153
-A     @     185.199.110.153
-A     @     185.199.111.153
-CNAME www   qalsud.github.io
+CNAME portfolio   qalsud.github.io
 ```
 
 ## Notes
