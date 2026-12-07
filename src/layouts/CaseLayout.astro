@@ -13,7 +13,6 @@ interface Props {
   nextHref: string;
   nextLabel: string;
   nextIndex: string;
-  confidential?: boolean;
 }
 
 const {
@@ -28,7 +27,6 @@ const {
   nextHref,
   nextLabel,
   nextIndex,
-  confidential = false,
 } = Astro.props;
 ---
 
@@ -48,7 +46,6 @@ const {
         <div><span class="mono">YEAR</span><p>{year}</p></div>
         <div><span class="mono">ROLE</span><p>{role}</p></div>
         <div><span class="mono">STACK</span><p>{stack.slice(0, 4).join(' · ')}</p></div>
-        {confidential && <div><span class="mono">STATUS</span><p class="accent">Under NDA</p></div>}
       </div>
     </header>
 
