@@ -7,7 +7,7 @@ import SectionLabel from '../components/SectionLabel.astro';
   <header class="emp-head wrap">
     <div class="emp-top mono"><span>03 / FOR EMPLOYERS</span><span>OPEN TO POSITIONS</span></div>
     <div class="emp-head-grid">
-      <h1 class="display emp-title">Data/ML first.<br /><span class="serif-i">Shipping always.</span></h1>
+      <h1 class="display emp-title">Data/ML first.<br /><span class="accent">Shipping always.</span></h1>
       <div class="emp-head-side">
         <p class="lede">Final-year IT at UTHM (CGPA 3.97), CompTIA Data+ certified. I've shipped six systems for government, university, and business clients — and built models on real Malaysian data. Open to data science, ML, and software positions.</p>
         <div class="emp-actions">
@@ -17,7 +17,7 @@ import SectionLabel from '../components/SectionLabel.astro';
       </div>
     </div>
     <div class="emp-facts">
-      <div><span class="mono">BASED</span><p>Johor, Malaysia</p></div>
+      <div><span class="mono">BASED</span><p>Malaysia</p></div>
       <div><span class="mono">OPEN TO</span><p>Data science · ML · Software</p></div>
       <div><span class="mono">WORK MODE</span><p>On-site · hybrid · remote</p></div>
       <div><span class="mono">NOTICE</span><p>Open to positions</p></div>
@@ -62,7 +62,7 @@ import SectionLabel from '../components/SectionLabel.astro';
       <div class="evidence-grid">
         <a class="evidence-card" href="/work/district-profiler/">
           <span class="mono">DATA SCIENCE / 2026</span>
-          <h3 class="display">162 districts, three economic realities.</h3>
+          <h3 class="display">District Socioeconomic Profiler</h3>
           <p>K-Means and PCA on live OpenDOSM data, then a Random Forest poverty model evaluated on a later survey year.</p>
           <div class="evidence-stats">
             <span><strong>0.698</strong> test R²</span>
@@ -73,7 +73,7 @@ import SectionLabel from '../components/SectionLabel.astro';
         </a>
         <a class="evidence-card" href="/work/lhdn-reconciliation/">
           <span class="mono">DATA ENGINEERING / 2026</span>
-          <h3 class="display">Every invoice, accounted for.</h3>
+          <h3 class="display">LHDN Reconciliation Engine</h3>
           <p>A deterministic two-pass matcher, IsolationForest anomaly scores, and an audit workbook that a finance team can review.</p>
           <div class="evidence-stats">
             <span><strong>44</strong> matches</span>
@@ -84,7 +84,7 @@ import SectionLabel from '../components/SectionLabel.astro';
         </a>
         <a class="evidence-card" href="/work/adis-pontian/">
           <span class="mono">SOFTWARE / 2026</span>
-          <h3 class="display">Flood response, without the paper.</h3>
+          <h3 class="display">ADIS Pontian</h3>
           <p>A government workflow with four roles, atomic shelter occupancy, audit logging, and AI-assisted duplicate detection.</p>
           <div class="evidence-stats">
             <span><strong>04</strong> roles</span>
@@ -208,7 +208,7 @@ import SectionLabel from '../components/SectionLabel.astro';
   .emp-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
   .emp-head-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(28px, 5vw, 80px); align-items: end; padding-top: clamp(28px, 4vw, 48px); }
   .emp-title { font-size: clamp(58px, 8.4vw, 132px); font-weight: 700; line-height: 0.82; }
-  .emp-title .serif-i { color: var(--accent); text-transform: none; font-size: 0.7em; letter-spacing: -0.03em; }
+  .emp-title .accent { color: var(--accent); font-size: 0.72em; }
   .emp-head-side { display: flex; flex-direction: column; gap: 22px; padding-bottom: 6px; }
   .emp-actions { display: flex; flex-wrap: wrap; gap: 9px; }
   .emp-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: clamp(30px, 4vw, 48px); padding-block: 14px; }

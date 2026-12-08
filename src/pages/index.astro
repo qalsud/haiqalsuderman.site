@@ -10,23 +10,23 @@ import RedactedVisual from '../components/RedactedVisual.astro';
 import BookingVisual from '../components/BookingVisual.astro';
 ---
 
-<Base description="Haiqal Suderman is a software developer and data analyst in Johor, Malaysia. He builds systems for messy, real-world data — shipped for government, university, and business clients. Open to data, ML, and software positions.">
+<Base description="Haiqal Suderman is a Malaysian software developer and data analyst. He builds systems for messy, real-world data — shipped for government, university, and business clients. Open to data, ML, and software positions.">
   <section class="hero">
     <div class="hero-grid wrap">
       <div class="hero-copy">
         <div class="hero-meta mono">
-          <span><span class="status-dot"></span> JOHOR, MALAYSIA</span>
+          <span><span class="status-dot"></span> MALAYSIA · GMT+8</span>
           <span>PORTFOLIO / 2026</span>
         </div>
 
         <h1 class="display hero-title">
           <span>I build systems</span>
-          <span>for <em class="serif-i">messy</em>,</span>
+          <span>for <span class="accent">messy</span>,</span>
           <span>real-world data.</span>
         </h1>
 
         <p class="lede hero-lede">
-          Software developer and data analyst. I've shipped flood-response
+          Malaysian developer and data analyst. I've shipped flood-response
           software for a district government office, a research platform for a
           university, and payment systems for small businesses. Open to data,
           ML, and software positions.
@@ -85,7 +85,7 @@ import BookingVisual from '../components/BookingVisual.astro';
         <ProjectCard
           href="/work/adis-pontian/"
           index="01"
-          title="Flood response, without the paper."
+          title="ADIS Pontian"
           client="Pejabat Daerah Pontian / MPC"
           year="2026"
           blurb="A disaster-response platform for a district office: victim registration, shelter occupancy, aid distribution, audit trails, and AI-assisted data cleanup."
@@ -100,7 +100,7 @@ import BookingVisual from '../components/BookingVisual.astro';
         <ProjectCard
           href="/work/district-profiler/"
           index="02"
-          title="162 districts, three economic realities."
+          title="District Socioeconomic Profiler"
           client="Personal data science"
           year="2026"
           blurb="A dashboard that clusters Malaysian districts from live OpenDOSM data, then predicts poverty with a Random Forest and a reproducible ML pipeline."
@@ -112,7 +112,7 @@ import BookingVisual from '../components/BookingVisual.astro';
         <ProjectCard
           href="/work/ppak-connect/"
           index="03"
-          title="One login for the whole kindergarten."
+          title="PPAK UTHM Connect"
           client="PPAK UTHM"
           year="2026"
           blurb="A bilingual management platform for two early-childhood centres — admin, teachers, and parents, with fees, receipts, attendance, and a 36-test CI pipeline."
@@ -126,7 +126,7 @@ import BookingVisual from '../components/BookingVisual.astro';
         <ProjectCard
           href="/work/lhdn-reconciliation/"
           index="04"
-          title="Every invoice, accounted for."
+          title="LHDN Reconciliation Engine"
           client="Personal data engineering"
           year="2026"
           blurb="A two-pass reconciliation engine that matches a general ledger against LHDN e-invoices, scores anomalies, and writes a multi-tab audit workbook."
@@ -142,7 +142,7 @@ import BookingVisual from '../components/BookingVisual.astro';
         <ProjectCard
           href="/work/research-platform/"
           index="05"
-          title="Research performance, without leaking data."
+          title="USM Research Platform"
           client="Universiti Sains Malaysia"
           year="2026"
           blurb="A multi-role assessment platform where authorization is the architecture: policy-scoped queries, role-adaptive navigation, and a PostgreSQL data model."
@@ -154,7 +154,7 @@ import BookingVisual from '../components/BookingVisual.astro';
         <ProjectCard
           href="/work/mainsini/"
           index="06"
-          title="Book a court. Pay in FPX. Get a pass."
+          title="MainSini.my"
           client="MainSini.my"
           year="2026"
           blurb="A booking platform for four sports with real-time slot holds, ToyyibPay FPX, QR passes, owner dashboards, and peak pricing."
@@ -226,7 +226,7 @@ import BookingVisual from '../components/BookingVisual.astro';
         <p class="eyebrow">04 / ABOUT</p>
         <h2 class="display about-title">I started by fixing computers. Now I build the systems around them.</h2>
         <div class="about-body">
-          <p>I'm Haiqal — a developer and data analyst from Johor. My first proper job was repairing school lab machines in Tawau; somewhere between imaging PCs and untangling network cables, I got more interested in the software than the hardware.</p>
+          <p>I'm Haiqal — a Malaysian developer and data analyst. My first proper job was repairing school lab machines in Tawau; somewhere between imaging PCs and untangling network cables, I got more interested in the software than the hardware.</p>
           <p>Since then I've shipped production systems for a district government office, a university early-childhood centre, and a university research platform. I like problems that start in a spreadsheet and end in something people rely on.</p>
         </div>
         <a class="btn" href="/about/">More about me <span class="arrow" aria-hidden="true">↗</span></a>
@@ -269,7 +269,7 @@ import BookingVisual from '../components/BookingVisual.astro';
           <a class="btn btn--accent" href="mailto:haiqalsuderman1810@gmail.com?subject=Hello%20Haiqal">Email me <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn--light" href="https://wa.me/60162733055" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
-        <p class="mono contact-meta">JOHOR, MALAYSIA · GMT+8 · OPEN TO POSITIONS</p>
+        <p class="mono contact-meta">MALAYSIA · GMT+8 · OPEN TO POSITIONS</p>
       </div>
     </div>
   </section>
@@ -282,9 +282,8 @@ import BookingVisual from '../components/BookingVisual.astro';
   .hero-meta { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
   .hero-meta span:first-child { display: inline-flex; align-items: center; gap: 7px; }
   .hero-title { font-size: clamp(56px, 8.4vw, 128px); font-weight: 700; line-height: 0.83; margin-top: clamp(22px, 3vw, 38px); }
-  .hero-title span { display: block; }
-  @media (min-width: 901px) { .hero-title span { white-space: nowrap; } }
-  .hero-title em { font-family: var(--serif); font-style: italic; text-transform: lowercase; letter-spacing: -0.035em; font-size: 0.94em; color: var(--accent); line-height: 0.8; }
+  .hero-title > span { display: block; }
+  @media (min-width: 901px) { .hero-title > span { white-space: nowrap; } }
   .hero-lede { max-width: 48ch; margin-top: clamp(20px, 2.4vw, 30px); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 34px); }
   .hero-stats { display: flex; gap: clamp(24px, 4vw, 56px); margin-top: clamp(34px, 4vw, 54px); padding-top: 18px; border-top: 1px solid var(--line); }

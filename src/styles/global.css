@@ -85,7 +85,6 @@ ul, ol { padding: 0; list-style: none; }
 }
 .display--light { font-weight: 600; }
 .serif { font-family: var(--serif); font-weight: 400; }
-.serif-i { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .mono {
   font-family: var(--mono);
   font-size: 11px;

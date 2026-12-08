@@ -10,7 +10,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
 <Base title="Work" description="Selected work by Haiqal Suderman: flood-response software for a district government office, a 162-district data science dashboard, an LHDN reconciliation engine, a kindergarten platform, a university research platform, and a sports booking product.">
   <header class="work-head wrap">
     <div class="work-top mono"><span>WORK / 2026</span><span>06 CASE STUDIES</span></div>
-    <h1 class="display work-title">Things I've <span class="serif-i">built.</span></h1>
+    <h1 class="display work-title">Things I've <span class="accent">built.</span></h1>
     <div class="work-intro">
       <p class="lede">Client systems, data products, and personal builds. Six case studies, plus a few smaller things.</p>
       <div class="work-filters" role="group" aria-label="Filter projects">
@@ -27,7 +27,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
       <ProjectCard
         href="/work/adis-pontian/"
         index="01"
-        title="Flood response, without the paper."
+        title="ADIS Pontian"
         client="Pejabat Daerah Pontian / MPC"
         year="2026"
         blurb="A disaster-response platform for a district office: victim registration, shelter occupancy, aid distribution, audit trails, and AI-assisted data cleanup."
@@ -41,7 +41,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
       <ProjectCard
         href="/work/district-profiler/"
         index="02"
-        title="162 districts, three economic realities."
+        title="District Socioeconomic Profiler"
         client="Personal data science"
         year="2026"
         blurb="A dashboard that clusters Malaysian districts from live OpenDOSM data, then predicts poverty with a Random Forest and a reproducible ML pipeline."
@@ -55,7 +55,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
       <ProjectCard
         href="/work/lhdn-reconciliation/"
         index="03"
-        title="Every invoice, accounted for."
+        title="LHDN Reconciliation Engine"
         client="Personal data engineering"
         year="2026"
         blurb="A two-pass reconciliation engine that matches a general ledger against LHDN e-invoices, scores anomalies, and writes a multi-tab audit workbook."
@@ -70,7 +70,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
       <ProjectCard
         href="/work/ppak-connect/"
         index="04"
-        title="One login for the whole kindergarten."
+        title="PPAK UTHM Connect"
         client="PPAK UTHM"
         year="2026"
         blurb="A bilingual management platform for two early-childhood centres — admin, teachers, and parents, with fees, receipts, attendance, and a 36-test CI pipeline."
@@ -84,7 +84,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
       <ProjectCard
         href="/work/research-platform/"
         index="05"
-        title="Research performance, without leaking data."
+        title="USM Research Platform"
         client="Universiti Sains Malaysia"
         year="2026"
         blurb="A multi-role assessment platform where authorization is the architecture: policy-scoped queries, role-adaptive navigation, and a PostgreSQL data model."
@@ -98,7 +98,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
       <ProjectCard
         href="/work/mainsini/"
         index="06"
-        title="Book a court. Pay in FPX. Get a pass."
+        title="MainSini.my"
         client="MainSini.my"
         year="2026"
         blurb="A booking platform for four sports with real-time slot holds, ToyyibPay FPX, QR passes, owner dashboards, and peak pricing."
@@ -150,7 +150,6 @@ import BookingVisual from '../../components/BookingVisual.astro';
   .work-head { padding-top: clamp(28px, 4vw, 48px); }
   .work-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
   .work-title { font-size: clamp(56px, 9vw, 138px); font-weight: 700; line-height: 0.84; margin-top: clamp(24px, 4vw, 44px); }
-  .work-title .serif-i { color: var(--accent); text-transform: none; font-size: 0.62em; letter-spacing: -0.03em; }
   .work-intro { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: end; margin-top: clamp(24px, 4vw, 40px); border-top: 1px solid var(--line); padding-top: 20px; }
   .work-intro .lede { max-width: 58ch; }
   .work-filters { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
@@ -178,7 +177,7 @@ import BookingVisual from '../../components/BookingVisual.astro';
   }
   @media (max-width: 600px) {
     .work-title { font-size: clamp(48px, 14vw, 76px); }
-    .work-title .serif-i { display: block; margin-top: 6px; }
+    .work-title .accent { display: block; margin-top: 6px; }
   }
 </style>
 

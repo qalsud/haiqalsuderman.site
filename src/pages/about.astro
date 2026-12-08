@@ -3,21 +3,21 @@ import Base from '../layouts/Base.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 ---
 
-<Base title="About" description="Haiqal Suderman is a software developer and data analyst from Johor, Malaysia. Final-year IT at UTHM, freelance developer for government, university, and business clients, and a published researcher.">
+<Base title="About" description="Haiqal Suderman is a Malaysian software developer and data analyst. Final-year IT at UTHM, freelance developer for government, university, and business clients, and a published researcher.">
   <header class="about-head wrap">
-    <div class="about-top mono"><span>04 / ABOUT</span><span>JOHOR · MALAYSIA</span></div>
+    <div class="about-top mono"><span>04 / ABOUT</span><span>MALAYSIA</span></div>
     <div class="about-head-grid">
       <div>
         <h1 class="display about-title">
           <span>I build systems</span>
-          <span>for <em class="serif-i">messy</em>,</span>
+          <span>for <span class="accent">messy</span>,</span>
           <span>real-world data.</span>
         </h1>
-        <p class="lede about-lede">I'm Haiqal — a developer and data analyst from Johor. I like problems that start in a spreadsheet and end in something people rely on.</p>
+        <p class="lede about-lede">I'm Haiqal — a Malaysian developer and data analyst. I like problems that start in a spreadsheet and end in something people rely on.</p>
       </div>
       <figure class="about-portrait">
         <img src="/images/haiqal.webp" alt="Haiqal Suderman" width="800" height="800" />
-        <figcaption class="mono">HAIQAL SUDERMAN / JOHOR, MY</figcaption>
+        <figcaption class="mono">HAIQAL SUDERMAN / MALAYSIA</figcaption>
       </figure>
     </div>
   </header>
@@ -63,7 +63,7 @@ import SectionLabel from '../components/SectionLabel.astro';
       <div class="timeline-list">
         <div class="timeline-item">
           <span class="mono">2022</span>
-          <div><h3>Sabah State Scholarship</h3><p>Started the Diploma in IT at UTHM. Moved from Tawau to Johor.</p></div>
+          <div><h3>Sabah State Scholarship</h3><p>Started the Diploma in IT at UTHM. Moved from Sabah to UTHM.</p></div>
         </div>
         <div class="timeline-item">
           <span class="mono">2024</span>
@@ -154,9 +154,8 @@ import SectionLabel from '../components/SectionLabel.astro';
   .about-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
   .about-head-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(28px, 5vw, 80px); align-items: end; padding-top: clamp(28px, 4vw, 48px); }
   .about-title { font-size: clamp(54px, 8vw, 124px); font-weight: 700; line-height: 0.84; }
-  .about-title span { display: block; }
-  @media (min-width: 901px) { .about-title span { white-space: nowrap; } }
-  .about-title .serif-i { color: var(--accent); text-transform: lowercase; font-size: 0.88em; letter-spacing: -0.03em; }
+  .about-title > span { display: block; }
+  @media (min-width: 901px) { .about-title > span { white-space: nowrap; } }
   .about-lede { max-width: 50ch; margin-top: 22px; }
   .about-portrait { margin: 0; border: 1px solid var(--ink); background: var(--paper-deep); }
   .about-portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; filter: grayscale(1) contrast(1.04); mix-blend-mode: multiply; }
