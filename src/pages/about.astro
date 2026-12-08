@@ -26,10 +26,14 @@ import SectionLabel from '../components/SectionLabel.astro';
     <div class="wrap story-grid">
       <div class="story-main">
         <SectionLabel index="01" label="The short version" />
-        <p class="story-lead">My first IT role was repairing school lab machines in Sabah. Somewhere between imaging PCs and untangling network cables, I got more interested in the software than the hardware.</p>
-        <p>I studied IT at UTHM on a Sabah State Scholarship, graduated from the diploma with First Class Honours and the Vice Chancellor Award, and stayed for the degree. Along the way I started taking on client work: a kindergarten platform, a district flood-response system, a university research platform. Real clients, real deadlines, real users who notice when something is wrong.</p>
-        <p>The data side came from the same instinct. A system is only as good as the decisions it supports, so I learned to clean the data, test the model, and explain what it actually says. That led to the district profiler, the LHDN reconciliation engine, and a CompTIA Data+ certification.</p>
-        <p>I'm still a final-year student. I'm also someone who has shipped production software for a government office and a university. That combination is the pitch: I can learn quickly, and I already know what it feels like when the work has to be right.</p>
+        <p class="story-lead">My first IT role was repairing the home Wi-Fi router by turning it on and off. Oh, and sometimes the printer wasn't working when my mom was trying to print her <em>kertas soalan peperiksaan</em>.</p>
+        <p>I started as a Counter-Strike addict trying to find the Windows optimization guide so I could run the game at 1000 fps and flick the AWP at ultra-fast fps.</p>
+        <p>All jokes aside, I love IT, computers, tech — you name it. Beepboopbeepboop.</p>
+        <p>Then I finally got into uni and studied actual IT. Learned how to print hello world in the terminal, reverse a linked list, and write code on paper during final exams (why are we still doing this idk lol).</p>
+        <p>Then I turned my hobby into actual work. Connected with a few people (shoutout Dr. Shu). Got a chance to work with real clients, UTHM, USM. Feels like the world is moving too fast, so I have no other choice but to move fast too.</p>
+        <p class="story-thanks">Thank you for actually reading this lol.</p>
+        <p class="story-anyway">Anyways, check out my work here.</p>
+        <a class="btn" href="/work/">Check out my work <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
 
       <aside class="story-side">
@@ -163,6 +167,9 @@ import SectionLabel from '../components/SectionLabel.astro';
   .story-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(32px, 6vw, 100px); align-items: start; }
   .story-lead { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.16; color: var(--ink); margin-bottom: 20px; }
   .story-main p:not(.story-lead) { font-size: 15.5px; line-height: 1.72; color: var(--ink-soft); margin-bottom: 14px; }
+  .story-main .story-thanks { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--ink); margin-top: 24px; margin-bottom: 4px; }
+  .story-main .story-anyway { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .story-main .btn { margin-top: 4px; }
   .story-side { border-top: 1px solid var(--line-strong); }
   .side-block { display: grid; gap: 3px; border-bottom: 1px solid var(--line); padding-block: 13px; }
   .side-block .mono:first-child { color: var(--accent); font-size: 8px; }
