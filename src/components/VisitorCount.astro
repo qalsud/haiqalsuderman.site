@@ -1,0 +1,74 @@
+---
+---
+
+<span class="footer-visits" aria-live="polite">
+  VISITS <span data-visitor-count>—</span>
+</span>
+
+<script>
+  const node = document.querySelector('[data-visitor-count]');
+  if (node) {
+    const params = new URLSearchParams(window.location.search);
+    try {
+      if (params.get('owner') === '1') {
+        localStorage.setItem('hc-owner', '1');
+        params.delete('owner');
+        const qs = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
+      } else if (params.get('owner') === '0') {
+        localStorage.removeItem('hc-owner');
+        params.delete('owner');
+        const qs = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
+      }
+    } catch {
+      // Ignore storage/URL failures.
+    }
+
+    const isProduction = window.location.hostname === 'portfolio.haiqalsuderman.site';
+    const namespace = 'haiqalsuderman-site';
+    const key = isProduction ? 'visits' : 'preview-visits';
+    const base = 'https://abacus.jasoncameron.dev';
+    const day = 24 * 60 * 60 * 1000;
+    const now = Date.now();
+
+    let last = 0;
+    let cached = '';
+    let isOwner = false;
+    try {
+      last = Number(localStorage.getItem('hc-visit-at') || 0);
+      cached = localStorage.getItem('hc-visit-count') || '';
+      isOwner = localStorage.getItem('hc-owner') === '1';
+    } catch {
+      // Storage can be unavailable; the counter still reads without incrementing.
+    }
+
+    if (cached) node.textContent = Number(cached).toLocaleString('en-MY');
+
+    const isNewVisit = !isOwner && (!last || now - last > day);
+    const endpoint = `${base}/${isNewVisit ? 'hit' : 'get'}/${namespace}/${key}`;
+
+    fetch(endpoint, { headers: { Accept: 'application/json' } })
+      .then((response) => {
+        if (!response.ok) throw new Error('counter unavailable');
+        return response.json();
+      })
+      .then((data) => {
+        if (typeof data.value !== 'number') throw new Error('counter unavailable');
+        node.textContent = data.value.toLocaleString('en-MY');
+        try {
+          if (isNewVisit) localStorage.setItem('hc-visit-at', String(now));
+          localStorage.setItem('hc-visit-count', String(data.value));
+        } catch {
+          // Ignore storage failures.
+        }
+      })
+      .catch(() => {
+        node.closest('.footer-visits')?.setAttribute('hidden', '');
+      });
+  }
+</script>
+
+<style>
+  .footer-visits { display: inline-flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+</style>
