@@ -134,7 +134,10 @@ import SectionLabel from '../components/SectionLabel.astro';
         <p class="offclock-pub">AutoPot: An Innovative Urban Gardening with IoT-enabled Watering System</p>
         <span class="mono muted">MARI, 6(1), 83–90 · 2025 · 2nd of 4 authors</span>
         <span class="mono muted">e-ISSN 2773-4773</span>
-        <a class="btn btn--sm" href="/resume.pdf" target="_blank" rel="noopener">Full CV <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="offclock-actions">
+          <a class="btn btn--sm btn--solid" href="https://periodical.uthm.edu.my/index.php/mari/article/view/18066" target="_blank" rel="noopener">Read the paper <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--sm" href="/resume.pdf" target="_blank" rel="noopener">Full CV <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -202,7 +205,8 @@ import SectionLabel from '../components/SectionLabel.astro';
   .offclock-card .mono:first-child { color: var(--accent); font-size: 8px; }
   .offclock-pub { font-family: var(--serif); font-size: 24px; line-height: 1.16; }
   .offclock-card .muted { font-size: 8px; }
-  .offclock-card .btn { margin-top: 8px; align-self: flex-start; }
+  .offclock-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .offclock-actions .btn { margin-top: 0; }
   .about-cta { padding-block: clamp(56px, 7vw, 96px); }
   .about-cta-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(30px, 5vw, 80px); align-items: end; }
   .about-cta h2 { font-size: clamp(56px, 8vw, 118px); font-weight: 600; line-height: 0.84; }
